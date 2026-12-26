@@ -1,0 +1,2603 @@
+<!doctype html>
+<html lang="bn" data-theme="dark" data-accent="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0616">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>সেন্সি খুঁজুন — Free Fire PRO TUNED Sensi Browser</title>
+<meta name="description" content="প্রতিটা প্রসেসরের জন্য আলাদা PRO TUNED Free Fire হেডশট সেনসিটিভিটি — RAM, সব গান আর ড্র্যাগ অনুযায়ী লাইভ বদলায়। HIGH আর LOW দুই সেটই চালু।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root{
+    --bg:#0c0616; --panel:#17102b; --panel2:#1e1436; --line:rgba(255,255,255,.17);
+    --text:#ffffff; --muted:#cfc4e6; --faint:#9d8cbd;
+    --yellow:#ffd400; --red:#ff1e1e; --red2:#c40000; --hot:#ff2e4d; --fire:#ff6a00; --amber:#ffb300; --cyan:#22d3ee;
+    --t0:#22c55e; --t1:#38bdf8; --t2:#f5b301;
+    --ddbg:linear-gradient(180deg,#1b1233,#140b26);
+    --glassbg:rgba(30,17,52,.52); --glassline:rgba(255,255,255,.24);
+    --shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);position:relative;overflow-x:hidden;
+    font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.55;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* simple static background: fixed accent tint + grid, no movement */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(760px 440px at 88% -6%,color-mix(in srgb,var(--hot) 22%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 108%,color-mix(in srgb,var(--fire) 14%,transparent),transparent 64%),
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:auto,auto,46px 46px,46px 46px}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  .wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 20px 40px;
+    border-left:1px solid color-mix(in srgb,var(--hot) 16%,transparent);border-right:1px solid color-mix(in srgb,var(--hot) 16%,transparent)}
+
+  /* small header */
+  .topbar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    margin:0 -20px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 78%,transparent);
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+    border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+  .brand .bmark{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(145deg,#2a1030,#140b26);border:1px solid color-mix(in srgb,var(--hot) 55%,transparent)}
+  .brand .bhl{color:transparent;background:linear-gradient(92deg,var(--hot),var(--fire),var(--amber));
+    -webkit-background-clip:text;background-clip:text}
+  .menuwrap{position:relative}
+  .dotbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+    color:var(--text);font-size:24px;line-height:1;display:grid;place-items:center}
+  .dotbtn:hover{border-color:var(--yellow)}
+  .settingsmenu{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,86vw);z-index:70;
+    background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .settingsmenu h2{margin:0 0 14px;font-size:18px}
+  .setgroup{margin-bottom:16px}
+  .setgroup:last-child{margin-bottom:2px}
+  .setgroup .glabel{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--faint);margin-bottom:8px;text-transform:uppercase}
+  .setseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .setseg button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;
+    padding:11px 6px;min-height:48px;font-weight:700;font-size:15px}
+  .setseg button.on{background:linear-gradient(135deg,var(--fire),var(--amber));color:#1a1005;border-color:transparent}
+
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0 6px}
+  .stat{position:relative;overflow:hidden;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line);border-radius:14px;
+    padding:11px 10px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    animation:statIn .75s cubic-bezier(.2,1.25,.35,1) both;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .stat:nth-child(1){animation-delay:.4s}
+  .stat:nth-child(2){animation-delay:.52s}
+  .stat:nth-child(3){animation-delay:.64s}
+  .stat:hover{transform:translateY(-4px) scale(1.02);border-color:color-mix(in srgb,var(--yellow) 65%,transparent);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  .stat::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);
+    transform:translateX(-130%);animation:shineSweep 4.6s ease-in-out infinite}
+  .stat:nth-child(2)::after{animation-delay:1.1s}
+  .stat:nth-child(3)::after{animation-delay:2.2s}
+  @keyframes statIn{0%{opacity:0;transform:translateY(26px) scale(.88)}60%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:none}}
+  @keyframes shineSweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+  .stat b{display:block;font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:27px;line-height:1.05;white-space:nowrap}
+  .stat b.counting{color:var(--yellow);text-shadow:0 0 18px color-mix(in srgb,var(--yellow) 65%,transparent)}
+  .stat span{display:block;font-size:13px;line-height:1.35;color:var(--muted);text-align:center}
+  .stat.hot{border-color:color-mix(in srgb,var(--yellow) 60%,transparent);text-align:center}
+  .stat.hot b{color:var(--yellow);animation:hotPulse 2.2s ease-in-out infinite}
+  @keyframes hotPulse{0%,100%{transform:scale(1);text-shadow:0 0 0 color-mix(in srgb,var(--yellow) 0%,transparent)}50%{transform:scale(1.03);text-shadow:0 0 20px color-mix(in srgb,var(--yellow) 75%,transparent)}}
+  .stat.hot span{text-align:center;margin-left:auto;margin-right:auto}
+
+  /* ===== big centered round logo: bullet flies in, hits centre, ripple spreads ===== */
+  .biglogo{display:flex;flex-direction:column;align-items:center;gap:12px;margin:30px 0 2px;text-align:center;
+    animation:riseIn .8s cubic-bezier(.2,1.2,.35,1) both}
+  .biglogo-ring{position:relative;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;
+    background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--fire) 30%,transparent),rgba(20,11,38,.92) 68%);
+    border:2px solid color-mix(in srgb,var(--yellow) 60%,transparent);
+    box-shadow:0 0 0 7px color-mix(in srgb,var(--hot) 12%,transparent),0 22px 54px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);
+    animation:logoHit 2.2s ease-in-out .35s 1 both,logoFloat 5.5s ease-in-out 2.65s infinite;will-change:transform,box-shadow}
+  .biglogo-ring svg{position:relative;z-index:3}
+  .logo-core{fill:var(--yellow);transform-origin:32px 32px;animation:coreHit 2.2s ease-in-out .35s 1 both}
+  .logo-target{transform-origin:32px 32px;animation:targetHit 2.2s ease-in-out .35s 1 both}
+  .logo-bullet{position:absolute;left:50%;top:50%;z-index:5;width:30px;height:9px;pointer-events:none;opacity:0;
+    border-radius:99px 99px 99px 4px;
+    background:linear-gradient(180deg,#fff8d6,#ffd400 45%,#ff6a00);
+    box-shadow:0 0 16px color-mix(in srgb,var(--yellow) 95%,transparent),0 0 34px color-mix(in srgb,var(--fire) 70%,transparent);
+    animation:bulletFly 2.2s cubic-bezier(.55,.06,.75,.4) .35s 1 both;will-change:transform,opacity}
+  .logo-bullet::before{content:"";position:absolute;right:100%;top:50%;width:86px;height:3px;transform:translateY(-50%);
+    border-radius:99px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fire) 25%,transparent),color-mix(in srgb,var(--yellow) 95%,transparent))}
+  .logo-bullet::after{content:"";position:absolute;left:100%;top:50%;transform:translateY(-50%);
+    border-left:11px solid #ffe873;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+  .logo-flash{position:absolute;left:50%;top:50%;z-index:4;width:26px;height:26px;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#fff 0%,#ffe873 32%,color-mix(in srgb,var(--fire) 75%,transparent) 58%,transparent 72%);
+    transform:translate(-50%,-50%) scale(.3);animation:hitFlash 2.2s ease-out .35s 1 both}
+  .logo-ripple{position:absolute;left:50%;top:50%;z-index:2;width:22px;height:22px;border-radius:50%;pointer-events:none;opacity:0;
+    border:2.5px solid color-mix(in srgb,var(--yellow) 90%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--amber) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--amber) 40%,transparent);
+    transform:translate(-50%,-50%) scale(.35);animation:rippleSpread 2.2s cubic-bezier(.16,.7,.3,1) .35s 1 both;will-change:transform,opacity}
+  .logo-ripple.r2{border-color:color-mix(in srgb,var(--fire) 85%,transparent);animation-delay:.69s}
+  .logo-ripple.r3{border-color:color-mix(in srgb,var(--hot) 75%,transparent);animation-delay:1.03s}
+  .logo-spark{position:absolute;left:50%;top:50%;z-index:4;width:5px;height:5px;border-radius:50%;pointer-events:none;opacity:0;
+    background:#ffe873;box-shadow:0 0 10px color-mix(in srgb,var(--yellow) 95%,transparent);animation:sparkFly 2.2s ease-out .35s 1 both}
+  .logo-spark.s1{--sx:44px;--sy:-30px}
+  .logo-spark.s2{--sx:-40px;--sy:-36px;animation-delay:.4s}
+  .logo-spark.s3{--sx:48px;--sy:26px;animation-delay:.45s}
+  .logo-spark.s4{--sx:-46px;--sy:22px;animation-delay:.5s}
+  @keyframes bulletFly{
+    0%{opacity:0;transform:translate(calc(-50% - 190px),calc(-50% - 132px)) rotate(35deg) scale(.85)}
+    4%{opacity:1}
+    20%{opacity:1;transform:translate(-50%,-50%) rotate(35deg) scale(1)}
+    22%,100%{opacity:0;transform:translate(-50%,-50%) rotate(35deg) scale(.4)}}
+  @keyframes hitFlash{
+    0%,19%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+    22%{opacity:1;transform:translate(-50%,-50%) scale(2.4)}
+    38%,100%{opacity:0;transform:translate(-50%,-50%) scale(4.6)}}
+  @keyframes rippleSpread{
+    0%,20%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+    24%{opacity:.95}
+    72%{opacity:0;transform:translate(-50%,-50%) scale(6.4)}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(6.4)}}
+  @keyframes sparkFly{
+    0%,20%{opacity:0;transform:translate(-50%,-50%) scale(1)}
+    24%{opacity:1}
+    46%,100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(.35)}}
+  @keyframes logoHit{
+    0%,19%{transform:translateY(0) scale(1)}
+    22%{transform:translateY(2px) scale(.94);box-shadow:0 0 0 4px color-mix(in srgb,var(--yellow) 40%,transparent),0 0 54px color-mix(in srgb,var(--amber) 75%,transparent),0 22px 54px rgba(0,0,0,.5)}
+    28%{transform:translateY(-5px) scale(1.05);box-shadow:0 0 0 12px color-mix(in srgb,var(--fire) 22%,transparent),0 0 76px color-mix(in srgb,var(--amber) 55%,transparent),0 26px 60px rgba(0,0,0,.5)}
+    42%{transform:translateY(-3px) scale(1.015);box-shadow:0 0 0 9px color-mix(in srgb,var(--hot) 16%,transparent),0 0 48px color-mix(in srgb,var(--amber) 35%,transparent),0 22px 54px rgba(0,0,0,.5)}
+    68%{transform:translateY(-6px) scale(1)}
+    100%{transform:translateY(0) scale(1)}}
+  @keyframes coreHit{
+    0%,19%{transform:scale(1)}
+    22%{transform:scale(2.1)}
+    34%{transform:scale(1.35)}
+    55%,100%{transform:scale(1)}}
+  @keyframes targetHit{
+    0%,19%{transform:scale(1);opacity:1}
+    24%{transform:scale(1.1);opacity:.85}
+    44%,100%{transform:scale(1);opacity:1}}
+  .biglogo-name{margin:0;font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:36px;font-weight:700;line-height:1.1;letter-spacing:.02em;
+    animation:nameHit 2.2s ease-in-out .35s 1 both}
+  @keyframes nameHit{
+    0%,19%{transform:scale(1)}
+    26%{transform:scale(1.07)}
+    44%,100%{transform:scale(1)}}
+  .biglogo-name .bhl{color:transparent;background:linear-gradient(92deg,var(--hot),var(--fire),var(--amber));
+    -webkit-background-clip:text;background-clip:text}
+  html[data-theme="light"] .biglogo-ring{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--amber) 35%,transparent),#ffffff 70%)}
+  html[data-theme="light"] .biglogo-ring svg{stroke:#1d1233}
+
+  /* ===== reference-style dropdown fields ===== */
+  .field{margin-top:28px;position:relative}
+  .flabel{display:block;margin:0 0 12px;color:var(--yellow);font-family:"Rajdhani","Hind Siliguri",sans-serif;
+    font-size:19px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+  .fnote{margin:9px 2px 0;color:var(--faint);font-size:13.5px}
+  .fnote b{color:var(--amber)}
+  .dd{position:relative}
+  .ddbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;
+    min-height:74px;padding:14px 22px;border-radius:16px;border:1.5px solid var(--line);
+    background:var(--ddbg);color:var(--text);font-size:20px;font-weight:700;line-height:1.3;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .15s,box-shadow .15s}
+  .ddbtn:hover{border-color:color-mix(in srgb,var(--yellow) 55%,transparent)}
+  .dd.open .ddbtn{border-color:var(--yellow);box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 16%,transparent)}
+  .ddval{min-width:0;overflow-wrap:anywhere}
+  .ddval small{display:block;font-size:13.5px;font-weight:600;color:var(--faint)}
+  .ddarrow{flex:none;color:var(--yellow);font-size:17px;transition:transform .2s}
+  .dd.open .ddarrow{transform:rotate(180deg)}
+  .ddpanel{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:45;
+    background:var(--panel2);border:1.5px solid color-mix(in srgb,var(--yellow) 40%,transparent);border-radius:16px;
+    box-shadow:0 30px 70px rgba(0,0,0,.6);padding:10px;max-height:380px;overflow-y:auto;
+    scrollbar-width:thin;scrollbar-color:#4a3577 transparent;animation:ddIn .18s ease}
+  @keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .ddsearch{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.28);
+    border:1.5px solid var(--line);border-radius:12px;padding:0 8px 0 14px;margin-bottom:9px;position:sticky;top:0}
+  .ddsearch svg{flex:none;color:var(--faint)}
+  .ddsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16.5px;padding:12px 0;min-height:50px}
+  .ddsearch input::placeholder{color:var(--faint)}
+  .clearbtn{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:9px;padding:7px 12px;min-height:38px;font-weight:600;display:none}
+  .clearbtn.show{display:block}
+  .tierrow{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+  .tierrow button{border:1.5px solid var(--tc,#c7d2e6);color:var(--tc,#c7d2e6);background:transparent;border-radius:999px;
+    padding:6px 13px;min-height:38px;font-weight:700;font-size:13.5px}
+  .tierrow button.on{background:var(--tc,#c7d2e6);color:#140b26}
+  .resultline{color:var(--faint);font-size:13px;margin:0 4px 8px}
+  .resultline b{color:var(--text)}
+  .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:none;
+    color:var(--text);border-radius:12px;padding:12px 14px;min-height:54px;font-size:16.5px;font-weight:600}
+  .opt:hover{background:rgba(255,255,255,.06)}
+  .opt.on{background:linear-gradient(90deg,color-mix(in srgb,var(--yellow) 16%,transparent),color-mix(in srgb,var(--red) 10%,transparent));border-color:color-mix(in srgb,var(--yellow) 55%,transparent)}
+  .opt .omain{flex:1;min-width:0}
+  .opt .omain small{display:block;font-size:12.5px;color:var(--faint);font-weight:600}
+  .opt .odot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tc,var(--cyan))}
+  .opt .opill{flex:none;font-family:"Rajdhani",sans-serif;font-size:13px;font-weight:700;color:var(--yellow);
+    border:1px solid color-mix(in srgb,var(--yellow) 45%,transparent);border-radius:999px;padding:2px 9px}
+  .opt .ocheck{flex:none;color:var(--yellow);font-weight:700}
+  .grouphead{color:var(--yellow);font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:14px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:14px 14px 5px}
+  .empty{border:1.5px dashed var(--line);border-radius:14px;padding:24px 18px;text-align:center;color:var(--muted)}
+  .empty b{color:var(--text);font-size:17px;display:block;margin-bottom:4px}
+
+  .ctabtn{width:100%;margin-top:34px;display:flex;align-items:center;justify-content:center;gap:12px;
+    border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:20px;min-height:78px;
+    background:linear-gradient(180deg,var(--hot),var(--red) 45%,var(--red2));color:#fff;
+    font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:clamp(22px,4.6vw,28px);font-weight:700;letter-spacing:.03em;
+    box-shadow:0 18px 46px color-mix(in srgb,var(--red) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s}
+  .ctabtn:hover{transform:translateY(-2px)}
+  .ctabtn svg{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+
+  /* ===== result ===== */
+  .result{margin-top:36px;border:1.5px solid var(--tc,#4a3577);border-radius:24px;padding:24px;position:relative;overflow:hidden;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--panel2) 92%,transparent),color-mix(in srgb,var(--panel) 94%,transparent) 62%);
+    box-shadow:var(--shadow),0 0 42px color-mix(in srgb,var(--tc,#4a3577) 28%,transparent);animation:ddIn .3s ease}
+  .r-kicker{color:var(--yellow);font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:17px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+  .r-tier{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--tc);font-weight:700}
+  .r-name{font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:38px;font-weight:700;line-height:1.12;margin:2px 0 4px}
+  .r-summary{color:var(--muted);font-size:14.5px;margin:0}
+  .r-summary b{color:var(--text)}
+  .special-badge{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:6px 13px;border-radius:999px;
+    color:#1a1005;font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:14px;font-weight:700;letter-spacing:.07em;
+    background:linear-gradient(90deg,var(--amber),color-mix(in srgb,var(--amber) 55%,#fff),var(--fire))}
+  .selected-box{margin-top:18px;border:1.5px solid color-mix(in srgb,var(--tc) 55%,#4a3577);border-radius:20px;
+    background:rgba(0,0,0,.2);padding:20px}
+  .selected-title{font-size:18px;font-weight:700;letter-spacing:.04em;color:var(--cyan);margin-bottom:10px}
+  .equation{font-size:18.5px;line-height:1.6;color:var(--muted);margin:0 0 15px}
+  .equation b{color:var(--text)}
+  .equation .eq{color:var(--yellow);font-family:"Rajdhani",sans-serif;font-size:23px;font-weight:700}
+  .equation.flash{animation:eqFlash .7s ease}
+  @keyframes eqFlash{0%{opacity:.25;transform:translateY(4px)}55%{opacity:1;transform:none}100%{opacity:1}}
+  .selected-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .sel-item{border:1.5px solid var(--line);background:rgba(0,0,0,.18);border-radius:15px;padding:13px 15px;min-width:0}
+  .sel-item span{display:block;font-size:13.5px;line-height:1.3;color:var(--faint);font-weight:600;margin-bottom:3px}
+  .sel-item b{display:block;font-size:18.5px;line-height:1.35;overflow-wrap:anywhere}
+  .sel-item .on-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--t0);
+    box-shadow:0 0 10px var(--t0);margin-right:8px;vertical-align:1px}
+  .sel-item.changed{animation:selPop .65s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0ms);
+    border-color:color-mix(in srgb,var(--yellow) 75%,transparent)}
+  @keyframes selPop{
+    0%{opacity:0;transform:scale(.88) translateY(8px);background:color-mix(in srgb,var(--yellow) 22%,transparent);
+       box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 35%,transparent),0 10px 28px color-mix(in srgb,var(--amber) 25%,transparent)}
+    55%{opacity:1;transform:scale(1.05) translateY(0);background:color-mix(in srgb,var(--yellow) 14%,transparent)}
+    100%{opacity:1;transform:scale(1);background:rgba(0,0,0,.18);box-shadow:none}}
+  .gunbig{margin-top:18px;border:1.5px solid var(--gc,var(--cyan));border-radius:20px;padding:24px 18px 26px;
+    text-align:center;overflow:hidden;
+    background:linear-gradient(155deg,color-mix(in srgb,var(--gc,var(--cyan)) 15%,var(--panel)),var(--panel));
+    box-shadow:0 0 34px color-mix(in srgb,var(--gc,var(--cyan)) 22%,transparent)}
+  .gb-label{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .gb-name{font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:clamp(44px,10vw,68px);font-weight:700;
+    line-height:1.08;letter-spacing:.02em;overflow-wrap:anywhere;
+    color:transparent;background:linear-gradient(92deg,var(--gc,var(--cyan)),var(--amber));
+    -webkit-background-clip:text;background-clip:text}
+  .gb-name.pop{animation:gunPop .6s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes gunPop{0%{opacity:0;transform:scale(.8) translateY(10px)}55%{opacity:1;transform:scale(1.06)}
+    100%{opacity:1;transform:scale(1)}}
+  .bothsets{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .setbox{background:rgba(0,0,0,.22);border-radius:18px;padding:20px 16px 14px;position:relative}
+  .setbox.high{border:1.5px solid rgba(255,179,0,.65);box-shadow:0 0 30px color-mix(in srgb,var(--amber) 14%,transparent)}
+  .setbox.low{border:1.5px solid rgba(34,211,238,.55);box-shadow:0 0 30px rgba(34,211,238,.12)}
+  .setbox .settag{position:absolute;top:-12px;left:14px;padding:2px 13px;border-radius:999px;
+    font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em}
+  .setbox.high .settag{background:linear-gradient(90deg,var(--fire),var(--amber));color:#1a1005}
+  .setbox.low .settag{background:linear-gradient(90deg,#0ea5e9,var(--cyan));color:#06202b}
+  .setbox .setsub{color:var(--faint);font-size:13px;margin:2px 0 8px}
+  .srow{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;align-items:center;gap:11px;padding:7px 0}
+  .srow + .srow{border-top:1px solid rgba(255,255,255,.06)}
+  .srow .sl{font-family:"Rajdhani","Hind Siliguri",sans-serif;font-weight:600;font-size:16px;line-height:1.2}
+  .srow .sl small{display:block;font-family:"Hind Siliguri",sans-serif;font-size:11px;color:var(--faint);font-weight:400}
+  .strack{height:9px;border-radius:99px;background:rgba(255,255,255,.14);position:relative}
+  .sfill{height:100%;border-radius:99px;transition:width .35s ease}
+  .high .sfill{background:linear-gradient(90deg,var(--hot),var(--fire),var(--amber))}
+  .low .sfill{background:linear-gradient(90deg,#0369a1,var(--cyan),#67e8f9)}
+  .strack::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+    background:#fff;transform:translate(-50%,-50%);left:var(--pos,50%);transition:left .35s ease}
+  .high .strack::after{border:3px solid var(--fire)}
+  .low .strack::after{border:3px solid var(--cyan)}
+  .sval{font-family:"Rajdhani",sans-serif;font-size:22px;font-weight:700;text-align:center;
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:2px 0;line-height:1.25}
+  .high .sval{color:var(--amber)}
+  .low .sval{color:var(--cyan)}
+  .copybtn{width:100%;margin-top:13px;border:1px solid rgba(255,255,255,.3);border-radius:13px;padding:13px;min-height:52px;
+    font-size:16.5px;font-weight:700;transition:transform .15s}
+  .copybtn:hover{transform:translateY(-1px)}
+  .high .copybtn{background:linear-gradient(92deg,var(--hot),var(--fire),var(--amber));color:#1a0d05}
+  .low .copybtn{background:linear-gradient(92deg,#0284c7,var(--cyan),#67e8f9);color:#06202b}
+  .aimbox{margin-top:20px}
+  .aimbox h3{margin:0 0 3px;font-size:17px}
+  .aimbox p{margin:0 0 11px;color:var(--muted);font-size:14.5px}
+  .aimbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .aimbtns button{border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--text);
+    border-radius:13px;padding:11px 6px;min-height:60px;font-weight:600;font-size:15px;line-height:1.3}
+  .aimbtns button b{display:block;font-family:"Rajdhani",sans-serif;font-size:19px}
+  .aimbtns .down b{color:var(--cyan)}
+  .aimbtns .up b{color:var(--amber)}
+  .offsetline{display:none;margin:10px 0 0;font-size:14px;color:var(--amber);text-align:center}
+  .offsetline.show{display:block}
+  .offsetline button{background:none;border:0;color:var(--cyan);font-weight:700;padding:6px 8px;min-height:36px}
+  .gfx{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .gfx span{font-size:13.5px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+  .gfx b{color:var(--text);font-weight:600}
+  .honest{margin:16px 2px 0;font-size:13.5px;color:var(--faint);line-height:1.65}
+
+
+  .toast{position:fixed;left:50%;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--panel2);border:1px solid var(--t0);color:var(--text);
+    padding:12px 22px;border-radius:999px;font-weight:600;z-index:80;transition:transform .3s ease;
+    box-shadow:0 14px 40px rgba(0,0,0,.55);max-width:92vw;text-align:center;opacity:0;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:680px){
+    .bothsets{grid-template-columns:minmax(0,1fr)}
+    .selected-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px 34px}
+    .topbar{margin:0 -14px;padding:10px 14px}
+    .brand{font-size:17px}
+    .ddbtn{min-height:68px;padding:12px 17px;font-size:18px}
+    .flabel{font-size:17px}
+    .result{padding:19px 15px}
+    .r-name{font-size:30px}
+    .srow{grid-template-columns:92px minmax(0,1fr) 48px;gap:8px}
+    .stats{gap:7px}
+    .stat{padding:10px 5px;border-radius:12px}
+    .stat b{font-size:20px}
+    .stat.hot b{font-size:16px;letter-spacing:0}
+    .stat span{font-size:11.5px}
+    .selected-box{padding:16px 14px}
+    .selected-title{font-size:17px}
+    .equation{font-size:17px}
+    .sel-item{padding:11px 12px}
+    .sel-item b{font-size:17px}
+  }
+
+
+  /* ===== accent colour themes (settings) ===== */
+  html[data-accent="red"]{--yellow:#ff4040;--hot:#e10600;--fire:#ff3b1f;--amber:#ff7a59;--red:#c40000;--red2:#8f0000}
+  html[data-accent="cyan"]{--yellow:#22d3ee;--hot:#0ea5e9;--fire:#2563eb;--amber:#67e8f9;--red:#0284c7;--red2:#075985}
+  html[data-accent="violet"]{--yellow:#e879f9;--hot:#a855f7;--fire:#7c3aed;--amber:#f0abfc;--red:#9333ea;--red2:#6d28d9}
+  html[data-accent="green"]{--yellow:#22c55e;--hot:#16a34a;--fire:#22c55e;--amber:#86efac;--red:#15803d;--red2:#14532d}
+  html[data-theme="light"][data-accent="red"]{--yellow:#c40000;--amber:#d84315}
+  html[data-theme="light"][data-accent="cyan"]{--yellow:#0369a1}
+  html[data-theme="light"][data-accent="violet"]{--yellow:#a21caf}
+  html[data-theme="light"][data-accent="green"]{--yellow:#15803d;--amber:#4d7c0f}
+  .swatches{display:flex;gap:10px}
+  .swatch{flex:1;height:48px;border-radius:12px;border:2px solid var(--line);position:relative}
+  .swatch.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  html[data-theme="light"] .swatch.on{border-color:#1d1233;box-shadow:0 0 0 3px rgba(29,18,51,.3)}
+  .swatch span{position:absolute;left:0;right:0;bottom:3px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .sw-red{background:linear-gradient(135deg,#8f0000,#e10600,#ff3b1f)}
+  .sw-cyan{background:linear-gradient(135deg,#0ea5e9,#22d3ee,#67e8f9)}
+  .sw-violet{background:linear-gradient(135deg,#7c3aed,#a855f7,#e879f9)}
+  .sw-green{background:linear-gradient(135deg,#14532d,#16a34a,#22c55e)}
+
+  /* ===== personal AI agent: glass button bottom-RIGHT ===== */
+  .aibtn{position:fixed;right:16px;z-index:66;display:flex;align-items:center;gap:9px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:13px 19px 13px 15px;border-radius:999px;border:1px solid var(--glassline);
+    background:var(--glassbg);color:var(--text);
+    backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 44px rgba(0,0,0,.45);
+    font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em}
+  .aibtn .ai-ic{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+    background:linear-gradient(135deg,var(--hot),var(--fire),var(--amber));color:#fff}
+  .aibtn .ai-dot{width:8px;height:8px;border-radius:50%;background:var(--t0);box-shadow:0 0 10px var(--t0)}
+  .aipanel{position:fixed;right:16px;z-index:67;width:min(392px,calc(100vw - 32px));
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:min(72vh,640px);display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
+    background:var(--glassbg);border:1px solid var(--glassline);
+    backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.55);animation:ddIn .22s ease}
+  .ai-head{display:flex;align-items:center;gap:11px;padding:15px 17px;border-bottom:1px solid var(--glassline)}
+  .ai-head .ai-ic{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;
+    background:linear-gradient(135deg,var(--hot),var(--fire),var(--amber));color:#fff}
+  .ai-head b{display:block;font-size:17px;line-height:1.25}
+  .ai-head small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+  .ai-close{margin-left:auto;flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+    background:transparent;color:var(--text);font-size:19px}
+  .ai-msgs{flex:1;overflow-y:auto;padding:15px 15px 6px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+  .ai-msg{max-width:88%;padding:11px 14px;border-radius:17px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+  .ai-msg.bot{align-self:flex-start;background:color-mix(in srgb,var(--panel2) 88%,transparent);border:1px solid var(--line);border-bottom-left-radius:6px}
+  .ai-msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--fire),var(--amber));color:#1a1005;font-weight:600;border-bottom-right-radius:6px}
+  .ai-msg b{font-weight:700}
+  .ai-vals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0 3px}
+  .ai-vals div{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center}
+  html[data-theme="light"] .ai-vals div{background:rgba(255,255,255,.8)}
+  .ai-vals span{display:block;font-size:10px;color:var(--faint);font-weight:700;line-height:1.2}
+  .ai-vals b{font-family:"Rajdhani",sans-serif;font-size:19px;color:var(--yellow);line-height:1.15}
+  .ai-act{margin-top:10px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;min-height:46px;width:100%;
+    background:linear-gradient(180deg,var(--hot),var(--red) 50%,var(--red2));color:#fff;font-weight:700;font-size:15px}
+  .ai-chips{display:flex;flex-wrap:wrap;gap:7px;padding:8px 15px 4px}
+  .ai-chips button{border:1px solid var(--glassline);background:color-mix(in srgb,var(--panel) 55%,transparent);
+    color:var(--text);border-radius:999px;padding:8px 13px;min-height:40px;font-size:13.5px;font-weight:600}
+  .ai-form{display:flex;gap:8px;padding:11px 13px calc(13px + max(env(safe-area-inset-bottom,0px),0px))}
+  .ai-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;min-height:52px;
+    background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--text);font-size:16px;outline:0}
+  .ai-form input:focus{border-color:var(--yellow)}
+  .ai-form input::placeholder{color:var(--faint)}
+  .ai-send{flex:none;width:56px;border-radius:14px;border:1px solid rgba(255,255,255,.35);color:#fff;
+    background:linear-gradient(180deg,var(--hot),var(--red) 50%,var(--red2));display:grid;place-items:center}
+
+  /* ===== AI panel: upgraded design ===== */
+  .aibtn{transition:transform .18s,box-shadow .18s}
+  .aibtn:hover{transform:translateY(-2px)}
+  .aibtn .ai-ic{position:relative;box-shadow:0 6px 18px color-mix(in srgb,var(--fire) 45%,transparent)}
+  .aibtn .ai-dot{animation:aiDotPulse 1.8s ease-in-out infinite}
+  @keyframes aiDotPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+  .aipanel{width:min(424px,calc(100vw - 32px));max-height:min(80vh,700px);border-radius:28px;
+    background:linear-gradient(170deg,color-mix(in srgb,var(--panel2) 62%,transparent),var(--glassbg) 55%);
+    animation:aiPanelIn .28s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes aiPanelIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+  .ai-head{background:linear-gradient(120deg,color-mix(in srgb,var(--hot) 22%,transparent),color-mix(in srgb,var(--fire) 16%,transparent),color-mix(in srgb,var(--yellow) 12%,transparent))}
+  .ai-head .ai-ic{position:relative;box-shadow:0 8px 22px color-mix(in srgb,var(--fire) 50%,transparent),0 0 0 3px color-mix(in srgb,var(--yellow) 35%,transparent)}
+  .ai-head .ai-ic::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;
+    background:var(--t0);border:2px solid var(--panel2)}
+  .ai-count{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;
+    background:linear-gradient(90deg,var(--amber),color-mix(in srgb,var(--amber) 55%,#fff));color:#1a1005}
+  .ai-msg{animation:aiMsgIn .3s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes aiMsgIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .ai-msg.bot{max-width:94%}
+  .ai-suggs{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+  .ai-sugg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);
+    background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--text);border-radius:14px;
+    padding:10px 14px;min-height:52px;font-weight:700;font-size:15px;transition:border-color .15s,transform .15s}
+  .ai-sugg:hover{border-color:var(--yellow);transform:translateX(3px)}
+  .ai-sugg-main{flex:1;min-width:0}
+  .ai-sugg-main small{display:block;font-size:12.5px;color:var(--faint);font-weight:600}
+  .ai-sugg-arrow{flex:none;color:var(--yellow);font-size:22px;line-height:1}
+  .ai-typing{display:inline-flex;gap:5px;padding:4px 2px}
+  .ai-typing i{width:8px;height:8px;border-radius:50%;background:var(--yellow);animation:aiTyping 1s ease-in-out infinite}
+  .ai-typing i:nth-child(2){animation-delay:.15s}
+  .ai-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes aiTyping{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+  .ai-chips button{transition:border-color .15s,transform .15s}
+  .ai-chips button:hover{border-color:var(--yellow);transform:translateY(-1px)}
+  .ai-form input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 18%,transparent)}
+  .ai-send{transition:transform .15s}
+  .ai-send:hover{transform:translateY(-1px) scale(1.04)}
+  html[data-theme="light"] .ai-sugg{background:rgba(255,255,255,.85)}
+
+  /* ===== whole-site motion: entrance, hover, ambient ===== */
+  @keyframes riseIn{0%{opacity:0;transform:translateY(34px) scale(.97)}60%{opacity:1;transform:translateY(-4px) scale(1.005)}100%{opacity:1;transform:none}}
+  @keyframes topIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+  /* background intentionally static: no drift/shifting colour */
+  .topbar{animation:topIn .65s cubic-bezier(.2,1.15,.35,1) both}
+  .brand .bmark{animation:markPulse 2.2s ease-in-out .35s 1 both}
+  @keyframes markPulse{0%,19%{transform:scale(1) rotate(0)}26%{transform:scale(1.14) rotate(-6deg)}44%,100%{transform:scale(1) rotate(0)}}
+  .dotbtn{transition:transform .25s,border-color .25s}
+  .dotbtn:hover{transform:rotate(90deg) scale(1.06)}
+  .settingsmenu{transform-origin:top right;animation:menuIn .3s cubic-bezier(.2,1.3,.35,1)}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-10px) scale(.92)}to{opacity:1;transform:none}}
+  .wrap>.field,.wrap>.ctabtn{
+    animation:riseIn .85s cubic-bezier(.2,1.15,.35,1) both}
+  .wrap>.field:nth-child(4){animation-delay:.68s}
+  .wrap>.field:nth-child(5){animation-delay:.8s}
+  .wrap>.field:nth-child(6){animation-delay:.92s}
+  .wrap>.field:nth-child(7){animation-delay:1.04s}
+  .wrap>.ctabtn{animation:riseIn .85s cubic-bezier(.2,1.15,.35,1) 1.16s both,ctaPulse 2.4s ease-in-out 2.2s infinite}
+  .flabel{animation:labelGlow 3.2s ease-in-out infinite}
+  @keyframes labelGlow{0%,100%{text-shadow:0 0 0 color-mix(in srgb,var(--yellow) 0%,transparent)}50%{text-shadow:0 0 16px color-mix(in srgb,var(--yellow) 55%,transparent)}}
+  .ddbtn{transition:transform .22s,border-color .22s,box-shadow .22s}
+  .ddbtn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+  .ddbtn:active{transform:translateY(0) scale(.985)}
+  .dd.open .ddbtn{transform:translateY(-2px)}
+  .ddarrow{display:inline-block;animation:arrowBob 1.9s ease-in-out infinite}
+  @keyframes arrowBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  .dd.open .ddarrow{animation:none;transform:rotate(180deg)}
+  .opt{transition:transform .18s,background .18s,border-color .18s}
+  .opt:hover{transform:translateX(6px)}
+  .opt:active{transform:translateX(6px) scale(.985)}
+  .tierrow button,.setseg button,.swatch{transition:transform .2s,box-shadow .2s}
+  .tierrow button:hover,.setseg button:hover,.swatch:hover{transform:translateY(-2px) scale(1.04)}
+  .ctabtn{position:relative;overflow:hidden}
+  .ctabtn::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+    transform:translateX(-130%);animation:shineSweep 3.4s ease-in-out infinite}
+  .ctabtn:hover{transform:translateY(-3px) scale(1.012)}
+  .ctabtn:active{transform:scale(.98)}
+  @keyframes ctaPulse{
+    0%,100%{box-shadow:0 18px 46px color-mix(in srgb,var(--red) 38%,transparent),0 0 0 0 color-mix(in srgb,var(--hot) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+    50%{box-shadow:0 22px 56px color-mix(in srgb,var(--red) 55%,transparent),0 0 0 12px color-mix(in srgb,var(--hot) 0%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}}
+  .result{animation:resultIn .65s cubic-bezier(.2,1.2,.35,1)}
+  @keyframes resultIn{0%{opacity:0;transform:translateY(40px) scale(.96)}60%{opacity:1;transform:translateY(-5px) scale(1.01)}100%{opacity:1;transform:none}}
+  .setbox{transition:transform .25s,box-shadow .25s}
+  .setbox:hover{transform:translateY(-4px)}
+  .sfill{transition:width .75s cubic-bezier(.2,1.1,.35,1)}
+  .strack::after{transition:left .75s cubic-bezier(.2,1.1,.35,1)}
+  .copybtn:active,.aimbtns button:active{transform:scale(.97)}
+  .aimbtns button{transition:transform .2s,border-color .2s}
+  .aimbtns button:hover{transform:translateY(-3px);border-color:var(--yellow)}
+  .psym{animation:psymFloat 3.6s ease-in-out infinite;transition:border-color .25s,color .25s}
+  .psym:nth-child(2){animation-delay:.3s}.psym:nth-child(3){animation-delay:.6s}
+  .psym:nth-child(4){animation-delay:.9s}.psym:nth-child(5){animation-delay:1.2s}
+  .psym:nth-child(6){animation-delay:1.5s}.psym:nth-child(7){animation-delay:1.8s}
+  .psym:nth-child(8){animation-delay:2.1s}
+  .psym:hover{border-color:var(--yellow);color:var(--text)}
+  @keyframes psymFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .aibtn{animation:aiFloat 3.4s ease-in-out infinite}
+  @keyframes aiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .aibtn:hover{animation-play-state:paused}
+
+
+  /* ===== glass header (top) ===== */
+  .topbar{top:10px;margin:12px 0 0;padding:10px 14px;border:1px solid var(--glassline);border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),var(--glassbg) 46%,rgba(255,255,255,.05));
+    backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 18px 44px rgba(0,0,0,.38)}
+  .brand .bmark{border-radius:50%;background:var(--glassbg);border:1px solid var(--glassline);
+    backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .dotbtn{border-radius:50%;background:var(--glassbg);border:1px solid var(--glassline);
+    backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+  .settingsmenu{background:var(--glassbg);border:1px solid var(--glassline);
+    backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.5)}
+  @media (max-width:560px){.topbar{margin:10px 0 0;padding:9px 12px;border-radius:18px}}
+
+  /* ===== smoother motion everywhere ===== */
+  @keyframes riseIn{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+  @keyframes statIn{0%{opacity:0;transform:translateY(18px) scale(.96)}100%{opacity:1;transform:none}}
+  @keyframes resultIn{0%{opacity:0;transform:translateY(28px) scale(.985)}100%{opacity:1;transform:none}}
+  @keyframes menuIn{0%{opacity:0;transform:translateY(-8px) scale(.97)}100%{opacity:1;transform:none}}
+  @keyframes aiPanelIn{0%{opacity:0;transform:translateY(16px) scale(.975)}100%{opacity:1;transform:none}}
+  @keyframes aiMsgIn{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
+  @keyframes ddIn{0%{opacity:0;transform:translateY(-8px) scale(.99)}100%{opacity:1;transform:none}}
+  @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+  .biglogo{animation:riseIn .9s cubic-bezier(.22,1,.36,1) both}
+  .topbar{animation:topIn .8s cubic-bezier(.22,1,.36,1) both}
+  .stat{animation:statIn .9s cubic-bezier(.22,1,.36,1) both;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+  .wrap>.field,.wrap>.ctabtn,.wrap>.devcredit{
+    animation:riseIn .95s cubic-bezier(.22,1,.36,1) both}
+  .wrap>.devcredit{animation-delay:.9s}
+  .ddpanel{transform-origin:top center;animation:ddIn .34s cubic-bezier(.22,1,.36,1)}
+  .ddbtn{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+  .ddarrow{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .opt{transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s}
+  .ctabtn{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+  .result{animation:resultIn .8s cubic-bezier(.22,1,.36,1)}
+  .settingsmenu{animation:menuIn .38s cubic-bezier(.22,1,.36,1)}
+  .aipanel{animation:aiPanelIn .42s cubic-bezier(.22,1,.36,1)}
+  .ai-msg{animation:aiMsgIn .4s cubic-bezier(.22,1,.36,1)}
+  .toast{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s}
+  .setbox,.aimbtns button,.ai-chips button,.ai-sugg{
+    transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+  .sfill{transition:width .9s cubic-bezier(.22,1,.36,1)}
+  .strack::after{transition:left .9s cubic-bezier(.22,1,.36,1)}
+
+  /* ===== developer credit: no box, directly on the page background ===== */
+  .devcredit{margin:46px auto 4px;text-align:center;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.45}
+  .devcredit::before{content:"";width:72px;height:1px;margin-bottom:18px;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--yellow) 65%,transparent),transparent)}
+  .dev-by{font-size:14.5px;color:var(--muted)}
+  .dev-name{font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:20px;font-weight:700;
+    letter-spacing:.03em;color:var(--text);opacity:.94}
+  .devcredit a.dev-wa{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:7px 12px;
+    font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:25px;font-weight:700;letter-spacing:.05em;
+    color:#25d366;text-decoration:none;border-radius:12px;
+    transition:transform .3s cubic-bezier(.22,1,.36,1),text-shadow .3s}
+  .devcredit a.dev-wa:hover{transform:translateY(-1px);text-shadow:0 0 18px rgba(37,211,102,.45)}
+  .devcredit a.dev-wa svg{flex:none}
+
+  /* ===== AI button: round crosshair, AI in the centre hole, no outside text ===== */
+  .aibtn{width:68px;height:68px;padding:0;border-radius:50%;display:grid;place-items:center;
+    transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+  .aibtn:hover{transform:translateY(-3px) scale(1.05);border-color:color-mix(in srgb,var(--yellow) 70%,transparent)}
+  .aibtn:active{transform:scale(.96)}
+  .aibtn .ai-cross{flex:none;display:block;filter:drop-shadow(0 4px 12px color-mix(in srgb,var(--fire) 45%,transparent))}
+  .aibtn .ai-dot{position:absolute;right:5px;bottom:5px;width:12px;height:12px;
+    border:2px solid var(--bg)}
+  .ai-head .ai-ic{background:var(--glassbg);border:1px solid var(--glassline);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+
+  /* ===== AI: full page (not a popup) + instant phone search =====
+     Centre colour comes from the theme accent vars (--hot/--fire/--amber/--yellow),
+     so green theme = green centre, red = red, cyan = cyan, violet = violet. */
+  .aipanel{inset:0;right:auto;bottom:auto;width:auto;max-height:none;height:100vh;height:100dvh;
+    border-radius:0;border:0;z-index:90;animation:aiPageIn .42s cubic-bezier(.22,1,.36,1);
+    background:
+      radial-gradient(760px 440px at 88% -6%,color-mix(in srgb,var(--hot) 22%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 108%,color-mix(in srgb,var(--fire) 14%,transparent),transparent 64%),
+      var(--bg)}
+  @keyframes aiPageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .ai-page{display:flex;flex-direction:column;height:100%;max-width:780px;margin:0 auto;
+    padding:12px 20px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ai-page .ai-head{flex:none;border:1px solid var(--glassline);border-radius:20px;padding:12px 14px;
+    backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%)}
+  .ai-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 16px;
+    border-radius:14px;border:1px solid var(--glassline);background:var(--glassbg);color:var(--text);
+    font-weight:700;font-size:16px;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+  .ai-back:hover{transform:translateX(-2px);border-color:color-mix(in srgb,var(--yellow) 70%,transparent)}
+  .ai-page .ai-head .ai-ic{width:46px;height:46px}
+  .ai-page .ai-head>div{flex:1;min-width:0}
+  .ai-search{flex:none;padding:16px 0 4px}
+  .ai-search input{min-height:62px;font-size:17.5px;border-radius:16px;padding:14px 17px;
+    border-color:color-mix(in srgb,var(--yellow) 45%,transparent)}
+  .ai-search .ai-send{width:62px;border-radius:16px}
+  .ai-clear{flex:none;align-self:center;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:10px;padding:8px 13px;min-height:42px;font-weight:600}
+  .ai-scroll{flex:1;overflow-y:auto;min-height:0;padding:12px 2px 8px;scrollbar-width:thin}
+  .ai-res-head{margin:4px 2px 10px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .ai-res-head b{color:var(--text)}
+  .ai-res-title{margin:2px 2px 10px;color:var(--yellow);font-family:"Rajdhani","Hind Siliguri",sans-serif;
+    font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .ai-res-list{display:flex;flex-direction:column;gap:8px}
+  .ai-res-list .ai-sugg{min-height:60px;font-size:16px}
+  .ai-res-more{margin:10px 2px 0;color:var(--faint);font-size:13.5px}
+  .ai-page .ai-msgs{flex:none;overflow:visible;min-height:0;padding:16px 0 6px}
+  .ai-page .ai-chips{flex:none;padding:8px 0 2px}
+  @media (max-width:560px){.ai-page{padding:10px 14px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
+
+  /* ===== Sensi AI: clean chat page — logo + title on top, chat box at bottom ===== */
+  .aipanel{left:0;right:0;bottom:0}
+  .ai-page{width:100%;padding-top:14px}
+  .ai-topbar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 14px;
+    border:1px solid var(--glassline);border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.14),var(--glassbg) 48%,rgba(255,255,255,.04));
+    backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 40px rgba(0,0,0,.35)}
+  .ai-logo-btn{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding:0;
+    border:2px solid color-mix(in srgb,var(--yellow) 60%,transparent);
+    background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--fire) 30%,transparent),rgba(20,11,38,.92) 70%);
+    box-shadow:0 0 0 5px color-mix(in srgb,var(--hot) 12%,transparent),0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+  .ai-logo-btn:hover{transform:translateY(-2px) scale(1.04)}
+  .ai-logo-btn:active{transform:scale(.96)}
+  html[data-theme="light"] .ai-logo-btn{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--amber) 35%,transparent),#ffffff 72%)}
+  .ai-title{margin:0;font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:30px;font-weight:700;
+    line-height:1.1;letter-spacing:.02em}
+  .ai-title .bhl{color:transparent;background:linear-gradient(92deg,var(--hot),var(--fire),var(--amber));
+    -webkit-background-clip:text;background-clip:text}
+  .ai-scroll{padding:16px 2px 10px}
+  .ai-res-list{gap:10px}
+  .ai-res-card{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-radius:18px;
+    border:1.5px solid var(--line);background:color-mix(in srgb,var(--panel) 72%,transparent);
+    animation:aiMsgIn .35s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+  .ai-res-main{flex:1;min-width:0}
+  .ai-res-main b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+  .ai-res-main small{display:block;font-size:13.5px;color:var(--faint);font-weight:600;margin-top:2px}
+  .ai-details-btn{flex:none;border:1px solid rgba(255,255,255,.35);border-radius:13px;padding:12px 20px;min-height:50px;
+    background:linear-gradient(180deg,var(--hot),var(--red) 50%,var(--red2));color:#fff;
+    font-size:16px;font-weight:700;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .ai-details-btn:hover{transform:translateY(-2px)}
+  .ai-details-btn:active{transform:scale(.97)}
+  .ai-res-actions{flex:none;display:flex;flex-direction:column;gap:6px}
+  .ai-details-btn.proc{padding:9px 13px;min-height:42px;font-size:13.5px;line-height:1.25}
+  .ai-empty-line{margin:34px 0 0;text-align:center;color:var(--faint);font-size:15px}
+  .ai-chatbox{flex:none;display:flex;align-items:center;gap:8px;padding:8px;margin-top:8px;
+    border:1.5px solid color-mix(in srgb,var(--yellow) 45%,transparent);border-radius:999px;
+    background:var(--glassbg);
+    backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 44px rgba(0,0,0,.4)}
+  .ai-chatbox input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--text);
+    font-size:17px;padding:10px 6px 10px 16px;min-height:50px}
+  .ai-chatbox input::placeholder{color:var(--faint)}
+  .ai-chatbox .ai-clear{width:42px;height:42px;padding:0;border-radius:50%;font-size:19px;line-height:1}
+  .ai-chatbox .ai-send{width:52px;height:52px;border-radius:50%}
+  @media (max-width:560px){
+    .ai-logo-btn{width:50px;height:50px}
+    .ai-title{font-size:26px}
+    .ai-res-card{padding:12px 12px 12px 15px}
+    .ai-details-btn{padding:11px 16px}
+  }
+
+  html[data-theme="light"] .brand .bmark svg{stroke:#1d1233}
+  html[data-theme="light"] .ai-cross g{stroke:#1d1233}
+  html[data-theme="light"] .devcredit a{color:#0e7a3d}
+
+  /* ===== light theme ===== */
+  html[data-theme="light"]{
+    --bg:#f1eef8; --panel:#ffffff; --panel2:#ffffff; --line:rgba(80,60,130,.28);
+    --text:#1d1233; --muted:#4c3f6e; --faint:#77679c;
+    --yellow:#96690a; --ddbg:linear-gradient(180deg,#ffffff,#f4f0fc);
+    --glassbg:rgba(255,255,255,.52); --glassline:rgba(120,90,180,.35);
+    --shadow:0 22px 50px rgba(60,40,110,.16);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(760px 440px at 88% -6%,color-mix(in srgb,var(--hot) 16%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 108%,color-mix(in srgb,var(--fire) 10%,transparent),transparent 64%),
+      linear-gradient(color-mix(in srgb,var(--hot) 7%,transparent) 1px,transparent 1px),
+      linear-gradient(90deg,color-mix(in srgb,var(--hot) 7%,transparent) 1px,transparent 1px);
+    background-size:auto,auto,46px 46px,46px 46px}
+  html[data-theme="light"] .wrap{border-left-color:color-mix(in srgb,var(--hot) 20%,transparent);border-right-color:color-mix(in srgb,var(--hot) 20%,transparent)}
+  html[data-theme="light"] .ddsearch{background:rgba(80,60,130,.06)}
+  html[data-theme="light"] .opt:hover{background:rgba(80,60,130,.07)}
+  html[data-theme="light"] .selected-box,html[data-theme="light"] .sel-item,
+  html[data-theme="light"] .setbox,html[data-theme="light"] .aimbtns button,
+  html[data-theme="light"] .gfx span{background:rgba(80,60,130,.06)}
+  html[data-theme="light"] .sval{background:rgba(255,255,255,.85)}
+  html[data-theme="light"] .sel-item.changed{animation-name:selPopLight}
+  @keyframes selPopLight{
+    0%{opacity:0;transform:scale(.88) translateY(8px);background:color-mix(in srgb,var(--yellow) 35%,transparent);
+       box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 40%,transparent),0 10px 28px color-mix(in srgb,var(--amber) 25%,transparent)}
+    55%{opacity:1;transform:scale(1.05);background:color-mix(in srgb,var(--yellow) 20%,transparent)}
+    100%{opacity:1;transform:scale(1);background:rgba(80,60,130,.06);box-shadow:none}}
+  html[data-theme="light"] .strack{background:rgba(80,60,130,.18)}
+  html[data-theme="light"] .srow + .srow{border-top:1px solid rgba(80,60,130,.12)}
+  /* ===== each field opens its OWN full-screen box (nothing else shows) ===== */
+  body.sheet-open{overflow:hidden}
+  .ddpanel{position:fixed;inset:0;left:0;right:0;top:0;z-index:95;width:auto;height:100vh;height:100dvh;max-height:none;
+    border:0;border-radius:0;box-shadow:none;overflow-y:auto;overscroll-behavior:contain;
+    padding:0 max(16px,calc((100% - 780px)/2)) calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:
+      radial-gradient(760px 440px at 88% -6%,color-mix(in srgb,var(--hot) 22%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 108%,color-mix(in srgb,var(--fire) 14%,transparent),transparent 64%),
+      linear-gradient(color-mix(in srgb,var(--hot) 5%,transparent) 1px,transparent 1px),
+      linear-gradient(90deg,color-mix(in srgb,var(--hot) 5%,transparent) 1px,transparent 1px),
+      var(--bg);
+    background-size:auto,auto,46px 46px,46px 46px,auto;background-color:var(--bg);
+    transform-origin:center bottom;animation:sheetIn .38s cubic-bezier(.22,1,.36,1)}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+  .sheet-head{position:sticky;top:12px;z-index:6;margin:12px 0 14px;padding:14px 14px 14px 18px;
+    border:1px solid var(--glassline);border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.14),var(--glassbg) 48%,rgba(255,255,255,.04));
+    backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 44px rgba(0,0,0,.38)}
+  .sheet-top{display:flex;align-items:center;gap:12px;min-height:56px}
+  .sheet-titles{flex:1;min-width:0}
+  .sheet-title{margin:0;font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:29px;font-weight:700;line-height:1.12}
+  .sheet-title .sheet-num{color:var(--yellow)}
+  .sheet-sub{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:600;line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-close{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--glassline);
+    background:var(--glassbg);color:var(--text);font-size:27px;line-height:1;display:grid;place-items:center;
+    transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+  .sheet-close:hover{transform:scale(1.06);border-color:color-mix(in srgb,var(--yellow) 70%,transparent)}
+  .sheet-close:active{transform:scale(.95)}
+  .sheet-head .ddsearch{position:static;margin:12px 0 0;background:color-mix(in srgb,var(--panel) 72%,transparent)}
+  .sheet-head .tierrow{margin:12px 0 2px}
+  .ddpanel .opt{min-height:66px;margin:0 0 9px;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;
+    background:color-mix(in srgb,var(--panel) 62%,transparent);font-size:17.5px}
+  .ddpanel .opt:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--yellow) 55%,transparent)}
+  .ddpanel .opt.on{border-color:var(--yellow);
+    background:linear-gradient(90deg,color-mix(in srgb,var(--yellow) 18%,transparent),color-mix(in srgb,var(--red) 10%,transparent));
+    box-shadow:0 0 0 1px var(--yellow),0 12px 30px rgba(0,0,0,.28)}
+  .ddpanel .opt .omain small{font-size:13.5px;margin-top:2px}
+  .ddpanel .opt .ocheck{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:var(--yellow);color:#140b26;font-size:17px}
+  html[data-theme="light"] .ddpanel .opt .ocheck{color:#fff}
+  .ddpanel .grouphead{position:sticky;top:104px;z-index:4;margin:16px 0 10px;padding:10px 14px;border-radius:12px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px}
+  .ddpanel .resultline{font-size:14px;margin:2px 4px 12px}
+  .ddpanel .empty{padding:34px 18px;font-size:16px}
+  @media (max-width:560px){
+    .sheet-head{padding:12px 12px 12px 16px;border-radius:18px}
+    .sheet-top{min-height:52px}
+    .sheet-title{font-size:25px}
+    .sheet-close{width:48px;height:48px}
+    .ddpanel .opt{min-height:62px;font-size:16.5px;padding:12px 14px}
+    .ddpanel .grouphead{top:96px}
+  }
+  /* settings popup open: light blur over everything below, popup stays clear */
+  .menu-backdrop{position:fixed;inset:0;z-index:55;background:rgba(8,4,20,.45);
+    backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);
+    animation:menuBlurIn .25s ease}
+  body.menu-open .settingsmenu{background:var(--panel2)}
+  html[data-theme="light"] .menu-backdrop{background:rgba(238,235,248,.38)}
+  @keyframes menuBlurIn{from{opacity:0}to{opacity:1}}
+  body.menu-open .aibtn{filter:blur(6px);pointer-events:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  /* ===== GLITCH-PROOF PASS: stable layout, no flicker/jump/stutter =====
+     Rules: solid backgrounds (no backdrop blur repaint), no infinite
+     ambient animations, no entrance transforms on layout content, no
+     dvh resize jumps, no hover transforms on touch, instant sheets.
+     The one-time bullet-hit logo sequence on entry is kept. */
+  html{scroll-behavior:auto;overflow-x:clip;scrollbar-gutter:stable;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    background:
+      radial-gradient(760px 440px at 88% 0,color-mix(in srgb,var(--hot) 20%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 100%,color-mix(in srgb,var(--fire) 12%,transparent),transparent 64%),
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+      var(--bg);
+    background-size:auto,auto,46px 46px,46px 46px,auto;background-color:var(--bg)}
+  body::before{display:none}
+  html[data-theme="light"] body{
+    background:
+      radial-gradient(760px 440px at 88% 0,color-mix(in srgb,var(--hot) 14%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 100%,color-mix(in srgb,var(--fire) 9%,transparent),transparent 64%),
+      linear-gradient(color-mix(in srgb,var(--hot) 6%,transparent) 1px,transparent 1px),
+      linear-gradient(90deg,color-mix(in srgb,var(--hot) 6%,transparent) 1px,transparent 1px),
+      var(--bg);
+    background-size:auto,auto,46px 46px,46px 46px,auto;background-color:var(--bg)}
+  /* no backdrop-filter anywhere: it repaints the whole screen on scroll */
+  .topbar,.brand .bmark,.dotbtn,.settingsmenu,.sheet-head,.ddpanel .grouphead,
+  .ai-topbar,.ai-chatbox,.aibtn,.aipanel,.ai-page .ai-head{
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .topbar{top:0;background:linear-gradient(135deg,var(--panel2),var(--panel) 55%,var(--panel2));
+    animation:none}
+  .brand{min-width:0}
+  .brand>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .bmark,.dotbtn{background:var(--panel)}
+  .settingsmenu{background:var(--panel2);animation:menuFade .16s ease}
+  @keyframes menuFade{from{opacity:0}to{opacity:1}}
+  /* content is present and stable from the first frame: no entrance motion */
+  .biglogo,.stat,.wrap>.field,.wrap>.ctabtn,.wrap>.devcredit,.result{animation:none}
+  .stat::after,.ctabtn::after{display:none}
+  .stat.hot b,.flabel,.ddarrow,.aibtn,.aibtn .ai-dot,.psym,.ai-typing i{animation:none}
+  .stat{min-height:74px;background:var(--panel)}
+  .stat b{font-variant-numeric:tabular-nums}
+  /* logo: bullet hits once on entry, then completely still */
+  .biglogo-ring{animation:logoHitT 2.2s ease-in-out .35s 1 both;will-change:auto}
+  @keyframes logoHitT{
+    0%,19%{transform:scale(1)}22%{transform:scale(.94)}28%{transform:scale(1.05)}
+    42%{transform:scale(1.015)}68%,100%{transform:scale(1)}}
+  .biglogo-name{animation:none}
+  .brand .bmark{animation:none}
+  /* fields / buttons: short colour-only feedback, no movement */
+  .ddbtn,.opt,.tierrow button,.setseg button,.swatch,.ctabtn,.copybtn,
+  .aimbtns button,.ai-chips button,.ai-sugg,.ai-details-btn,.ai-back,
+  .sheet-close,.ai-logo-btn,.devcredit a.dev-wa,.setbox{
+    transition:border-color .15s,background-color .15s,color .15s}
+  .ddarrow{transition:transform .18s ease}
+  .ddbtn:active{transform:none}
+  .opt:active{transform:none}
+  .ctabtn:active{transform:none}
+  .sfill,.strack::after{transition:none}
+  /* result updates instantly: no pop/flash/fade on any value change */
+  .equation.flash,.sel-item.changed,.gb-name.pop,.ai-res-card,.ai-msg{animation:none}
+  .result{scroll-margin-top:92px}
+  .r-name,.equation,.gb-name,.sheet-title{overflow-wrap:anywhere}
+  /* full-screen boxes: fixed to all four edges, solid background,
+     appear instantly, scroll only inside, never resize with dvh */
+  .ddpanel,.aipanel{height:auto;max-height:none;animation:none;background:var(--bg)}
+  .ddpanel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-gutter:stable}
+  .sheet-head{top:0;background:linear-gradient(135deg,var(--panel2),var(--panel) 60%,var(--panel2))}
+  .sheet-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .ddpanel .grouphead{position:static;background:var(--panel)}
+  .ddpanel .opt{background:var(--panel);content-visibility:auto;contain-intrinsic-size:auto 66px}
+  .ddpanel .opt.on{background:linear-gradient(90deg,color-mix(in srgb,var(--yellow) 18%,var(--panel)),color-mix(in srgb,var(--red) 10%,var(--panel)))}
+  .ai-topbar{background:linear-gradient(135deg,var(--panel2),var(--panel) 60%,var(--panel2))}
+  .ai-chatbox{background:var(--panel2)}
+  .ai-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+  .ai-res-card{background:var(--panel);content-visibility:auto;contain-intrinsic-size:auto 74px}
+  .aibtn{background:var(--panel2)}
+  .toast{z-index:120;transition:transform .22s ease,opacity .22s ease}
+  /* touch devices: hover must never move anything (sticky-hover jump) */
+  @media (hover:none){
+    .stat:hover,.ddbtn:hover,.opt:hover,.ddpanel .opt:hover,.ctabtn:hover,
+    .copybtn:hover,.aimbtns button:hover,.tierrow button:hover,
+    .setseg button:hover,.swatch:hover,.dotbtn:hover,.aibtn:hover,
+    .ai-sugg:hover,.ai-chips button:hover,.ai-send:hover,.ai-back:hover,
+    .sheet-close:hover,.ai-logo-btn:hover,.ai-details-btn:hover,
+    .devcredit a.dev-wa:hover,.setbox:hover{
+      transform:none}
+    .topbar{box-shadow:0 10px 28px rgba(0,0,0,.35)}
+    .sheet-head,.ai-topbar{box-shadow:0 10px 28px rgba(0,0,0,.3)}
+    .aibtn{box-shadow:0 12px 30px rgba(0,0,0,.42)}
+    .dd.open .ddbtn{transform:none}
+  }
+  /* no content-visibility: skipped rendering made list heights jump */
+  .ddpanel .opt,.ai-res-card{content-visibility:visible;contain-intrinsic-size:none}
+  /* AI page: clear back/exit button, top-right of the top bar */
+  .ai-exit-btn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+    min-height:52px;padding:11px 18px;border-radius:999px;
+    border:1.5px solid color-mix(in srgb,var(--yellow) 70%,transparent);
+    background:linear-gradient(180deg,var(--hot),var(--red) 50%,var(--red2));
+    color:#fff;font-size:17px;font-weight:700;line-height:1;white-space:nowrap;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(0,0,0,.35);
+    transition:border-color .15s,background-color .15s,color .15s}
+  .ai-exit-btn svg{flex:none}
+  /* total phones / processors: numbers only, left of the back button */
+  .ai-counts{flex:none;margin-left:auto;display:flex;flex-direction:column;gap:3px;
+    font-family:"Rajdhani","Hind Siliguri",sans-serif;font-size:15.5px;font-weight:700;
+    line-height:1;color:var(--muted)}
+  .ai-counts span{display:inline-flex;align-items:center;gap:6px}
+  .ai-counts svg{flex:none;color:var(--yellow)}
+  .ai-counts b{font-weight:700;color:var(--text)}
+  .ai-exit-btn:active{transform:none}
+  @media (max-width:560px){
+    .ai-topbar{gap:10px}
+    .ai-exit-btn{min-height:48px;padding:10px 14px;font-size:16px;gap:6px}
+  }
+
+  /* ===== GLASS + ANIMATION RESTORED (user asked for both back) =====
+     Glass shape on the top "সেন্সি খুঁজুন" header and animation across
+     the whole site, built glitch-proof:
+     - every animation/transition moves ONLY transform + opacity
+       (compositor work, zero layout shift, no overlap, no jump)
+     - entrance animations fill backwards only, so once they finish
+       the element is back to its natural state and hover/active
+       transforms work normally
+     - backdrop blur only on the few floating glass pieces (header,
+       settings menu, sheet head, AI bar/box, AI button), never on
+       scrolling lists
+     - hover movement only on real hover devices; touch gets a short
+       press-scale instead, so sticky-hover can never shift anything */
+  @keyframes headerIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+  @keyframes riseSoft{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes statSoft{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes resultSoft{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes sheenPulse{from{opacity:.35}to{opacity:.75}}
+  @keyframes hotPulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  @keyframes ctaBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+  @keyframes dotPulseSoft{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.75}}
+  @keyframes selPopSoft{
+    0%{opacity:0;transform:scale(.9) translateY(8px)}
+    55%{opacity:1;transform:scale(1.04) translateY(0)}
+    100%{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes barGrow{from{opacity:.35;transform:scaleX(.1)}to{opacity:1;transform:scaleX(1)}}
+  @keyframes knobIn{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+  /* --- glass header: floating rounded glass bar over the page --- */
+  .topbar{top:10px;margin:12px 0 0;padding:10px 14px;border:1px solid var(--glassline);
+    border-radius:22px;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),var(--glassbg) 46%,rgba(255,255,255,.05));
+    backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 18px 44px rgba(0,0,0,.38);
+    animation:headerIn .7s cubic-bezier(.22,1,.36,1) backwards}
+  .topbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.20),transparent 42%,rgba(255,255,255,.06) 68%,transparent);
+    animation:sheenPulse 6s ease-in-out infinite alternate}
+  .brand{position:relative;z-index:1}
+  .menuwrap{z-index:2}
+  .brand .bmark{border-radius:50%;background:var(--glassbg);border:1px solid var(--glassline);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+    animation:markPulse 2.2s ease-in-out .35s 1 backwards}
+  .dotbtn{border-radius:50%;background:var(--glassbg);border:1px solid var(--glassline);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+  .settingsmenu{background:var(--glassbg);border:1px solid var(--glassline);
+    backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.5);
+    transform-origin:top right;animation:menuIn .34s cubic-bezier(.22,1,.36,1) backwards}
+  @media (max-width:560px){.topbar{top:8px;margin:10px 0 0;padding:9px 12px;border-radius:19px}}
+
+  /* --- entrance motion: logo, stats, fields, CTA, credit --- */
+  .biglogo{animation:riseSoft .85s cubic-bezier(.22,1,.36,1) .08s backwards}
+  .biglogo-ring{animation:logoHitT 2.2s ease-in-out .35s 1 both,
+    logoFloat 5.5s ease-in-out 2.65s infinite}
+  .biglogo-name{animation:nameHit 2.2s ease-in-out .35s 1 backwards}
+  .stat{background:color-mix(in srgb,var(--panel) 82%,transparent);
+    animation:statSoft .8s cubic-bezier(.22,1,.36,1) backwards;
+    transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
+  .stat:nth-child(1){animation-delay:.32s}
+  .stat:nth-child(2){animation-delay:.44s}
+  .stat:nth-child(3){animation-delay:.56s}
+  .stat::after{display:block;animation:shineSweep 4.6s ease-in-out infinite}
+  .stat.hot b{animation:hotPulseSoft 2.2s ease-in-out infinite}
+  .field .flabel,.field .ddbtn,.field .fnote{
+    animation:riseSoft .75s cubic-bezier(.22,1,.36,1) backwards}
+  .wrap>.field:nth-child(4) .flabel,.wrap>.field:nth-child(4) .ddbtn,.wrap>.field:nth-child(4) .fnote{animation-delay:.52s}
+  .wrap>.field:nth-child(5) .flabel,.wrap>.field:nth-child(5) .ddbtn,.wrap>.field:nth-child(5) .fnote{animation-delay:.64s}
+  .wrap>.field:nth-child(6) .flabel,.wrap>.field:nth-child(6) .ddbtn,.wrap>.field:nth-child(6) .fnote{animation-delay:.76s}
+  .wrap>.field:nth-child(7) .flabel,.wrap>.field:nth-child(7) .ddbtn,.wrap>.field:nth-child(7) .fnote{animation-delay:.88s}
+  .wrap>.ctabtn{animation:riseSoft .8s cubic-bezier(.22,1,.36,1) 1s backwards,
+    ctaBreath 2.8s ease-in-out 2s infinite}
+  .ctabtn::after{display:block;animation:shineSweep 3.4s ease-in-out infinite}
+  .wrap>.devcredit{animation:riseSoft .8s cubic-bezier(.22,1,.36,1) backwards}
+  .ddarrow{animation:arrowBob 1.9s ease-in-out infinite;
+    transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .dd.open .ddarrow{animation:none;transform:rotate(180deg)}
+
+  /* --- interactive motion: lift on hover (mouse), press-scale on tap --- */
+  .ddbtn,.opt,.tierrow button,.setseg button,.swatch,.ctabtn,.copybtn,
+  .aimbtns button,.ai-chips button,.ai-sugg,.ai-details-btn,.ai-back,
+  .sheet-close,.ai-logo-btn,.devcredit a.dev-wa,.setbox,.ai-exit-btn{
+    transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .25s,background-color .25s,color .25s}
+  .ddbtn:active{transform:scale(.985)}
+  .opt:active{transform:scale(.99)}
+  .ctabtn:active{transform:scale(.98)}
+  .copybtn:active,.aimbtns button:active,.ai-details-btn:active,
+  .ai-logo-btn:active,.sheet-close:active,.ai-exit-btn:active{transform:scale(.96)}
+  @media (hover:hover) and (pointer:fine){
+    .stat:hover{transform:translateY(-4px) scale(1.02);
+      border-color:color-mix(in srgb,var(--yellow) 65%,transparent)}
+    .ddbtn:hover{transform:translateY(-3px);
+      border-color:color-mix(in srgb,var(--yellow) 55%,transparent)}
+    .opt:hover{transform:translateX(6px)}
+    .ddpanel .opt:hover{transform:translateY(-2px)}
+    .tierrow button:hover,.setseg button:hover,.swatch:hover{transform:translateY(-2px) scale(1.04)}
+    .copybtn:hover,.aimbtns button:hover{transform:translateY(-2px)}
+    .setbox:hover{transform:translateY(-4px)}
+    .dotbtn:hover{transform:scale(1.07);border-color:var(--yellow)}
+    .ai-sugg:hover{transform:translateX(4px);border-color:var(--yellow)}
+    .ai-chips button:hover{transform:translateY(-2px);border-color:var(--yellow)}
+    .ai-details-btn:hover{transform:translateY(-2px)}
+    .ai-logo-btn:hover{transform:translateY(-2px) scale(1.04)}
+    .sheet-close:hover{transform:scale(1.07)}
+    .ai-back:hover{transform:translateX(-2px)}
+    .devcredit a.dev-wa:hover{transform:translateY(-1px)}
+  }
+
+  /* --- result motion: card in, changed values pop, bars grow --- */
+  .result{animation:resultSoft .7s cubic-bezier(.22,1,.36,1) backwards}
+  .equation.flash{animation:eqFlash .7s ease backwards}
+  .sel-item.changed{animation:selPopSoft .6s cubic-bezier(.22,1,.36,1) backwards;
+    animation-delay:var(--d,0ms)}
+  html[data-theme="light"] .sel-item.changed{animation-name:selPopSoft}
+  .gb-name.pop{animation:gunPop .6s cubic-bezier(.22,1,.36,1) backwards}
+  .sfill{transform-origin:left center;transition:none;
+    animation:barGrow .65s cubic-bezier(.22,1,.36,1) backwards}
+  .strack::after{transition:none;animation:knobIn .5s cubic-bezier(.22,1,.36,1) backwards}
+  .srow:nth-child(2) .sfill,.srow:nth-child(2) .strack::after{animation-delay:.05s}
+  .srow:nth-child(3) .sfill,.srow:nth-child(3) .strack::after{animation-delay:.1s}
+  .srow:nth-child(4) .sfill,.srow:nth-child(4) .strack::after{animation-delay:.15s}
+  .srow:nth-child(5) .sfill,.srow:nth-child(5) .strack::after{animation-delay:.2s}
+  .srow:nth-child(6) .sfill,.srow:nth-child(6) .strack::after{animation-delay:.25s}
+  .srow:nth-child(7) .sfill,.srow:nth-child(7) .strack::after{animation-delay:.3s}
+
+  /* --- full-screen boxes slide in; their heads are glass too --- */
+  .ddpanel{animation:sheetIn .38s cubic-bezier(.22,1,.36,1) backwards;
+    background:
+      radial-gradient(760px 440px at 88% -6%,color-mix(in srgb,var(--hot) 22%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 108%,color-mix(in srgb,var(--fire) 14%,transparent),transparent 64%),
+      linear-gradient(color-mix(in srgb,var(--hot) 5%,transparent) 1px,transparent 1px),
+      linear-gradient(90deg,color-mix(in srgb,var(--hot) 5%,transparent) 1px,transparent 1px),
+      var(--bg);
+    background-size:auto,auto,46px 46px,46px 46px,auto;background-color:var(--bg)}
+  .sheet-head{top:12px;border:1px solid var(--glassline);border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.14),var(--glassbg) 48%,rgba(255,255,255,.04));
+    backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 44px rgba(0,0,0,.38)}
+  .aipanel{animation:aiPageIn .42s cubic-bezier(.22,1,.36,1) backwards;
+    background:
+      radial-gradient(760px 440px at 88% -6%,color-mix(in srgb,var(--hot) 22%,transparent),transparent 62%),
+      radial-gradient(720px 520px at 8% 108%,color-mix(in srgb,var(--fire) 14%,transparent),transparent 64%),
+      var(--bg)}
+  .ai-topbar{background:linear-gradient(135deg,rgba(255,255,255,.14),var(--glassbg) 48%,rgba(255,255,255,.04));
+    backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 40px rgba(0,0,0,.35)}
+  .ai-chatbox{background:var(--glassbg);
+    backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 44px rgba(0,0,0,.4)}
+  .ai-res-card{animation:aiMsgIn .35s cubic-bezier(.22,1,.36,1) backwards;
+    animation-delay:var(--d,0ms)}
+  .ai-msg{animation:aiMsgIn .38s cubic-bezier(.22,1,.36,1) backwards}
+  .ai-typing i{animation:aiTyping 1s ease-in-out infinite}
+
+  /* --- AI button: glass circle, gentle float, pulsing dot --- */
+  .aibtn{background:var(--glassbg);border:1px solid var(--glassline);
+    backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 44px rgba(0,0,0,.45);
+    animation:aiFloat 3.4s ease-in-out infinite}
+  .aibtn .ai-dot{animation:dotPulseSoft 1.8s ease-in-out infinite}
+  .toast{transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script>
+/* Boot wiring for the three-dot menu and the AI button.
+   This tiny script sits in <head> and the buttons call it through inline
+   onclick, so both buttons respond even if the big script at the end of
+   <body> is delayed (slow network) or fails. When the main script has
+   loaded, the AI toggle delegates to it for full behaviour. */
+function __menuTap(e){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  var menu=document.getElementById('settingsMenu');
+  var backdrop=document.getElementById('menuBackdrop');
+  var btn=document.getElementById('menuBtn');
+  if(!menu)return false;
+  var open=menu.hidden;
+  menu.hidden=!open;
+  if(backdrop)backdrop.hidden=!open;
+  if(document.body)document.body.classList.toggle('menu-open',open);
+  if(btn)btn.setAttribute('aria-expanded',String(open));
+  return false;
+}
+function __menuClose(){
+  var menu=document.getElementById('settingsMenu');
+  var backdrop=document.getElementById('menuBackdrop');
+  var btn=document.getElementById('menuBtn');
+  if(menu)menu.hidden=true;
+  if(backdrop)backdrop.hidden=true;
+  if(document.body)document.body.classList.remove('menu-open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+}
+function __aiTap(e){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  if(typeof window.__sensiMainToggleAi==='function'){window.__sensiMainToggleAi(true);return false;}
+  var panel=document.getElementById('aiPanel');
+  var btn=document.getElementById('aiBtn');
+  if(panel)panel.hidden=false;
+  if(btn)btn.setAttribute('aria-expanded','true');
+  if(document.body)document.body.style.overflow='hidden';
+  return false;
+}
+function __aiHome(e){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  if(typeof window.__sensiMainToggleAi==='function'){window.__sensiMainToggleAi(false);}
+  else{
+    var panel=document.getElementById('aiPanel');
+    var btn=document.getElementById('aiBtn');
+    if(panel)panel.hidden=true;
+    if(btn)btn.setAttribute('aria-expanded','false');
+    if(document.body)document.body.style.overflow='';
+  }
+  window.scrollTo(0,0);
+  return false;
+}
+document.addEventListener('click',function(e){
+  var menu=document.getElementById('settingsMenu');
+  if(menu&&!menu.hidden&&e.target&&e.target.closest&&!e.target.closest('.menuwrap'))__menuClose();
+});
+</script>
+</head>
+<body>
+<noscript><div style="position:fixed;left:12px;right:12px;top:12px;z-index:999;background:#ffd400;color:#1a1005;font-family:sans-serif;font-weight:700;font-size:16px;line-height:1.5;padding:14px 16px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)">এই প্রিভিউতে বাটন কাজ করবে না। ফাইলটা Chrome বা Edge ব্রাউজারে খুলুন — তাহলেই থ্রি ডট, AI, সব বাটন কাজ করবে।</div></noscript>
+<div class="wrap">
+<div class="menu-backdrop" id="menuBackdrop" hidden onclick="__menuClose()"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="bmark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="20" height="20" fill="none" stroke="#f3f6fc" stroke-width="4" stroke-linecap="round">
+          <circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="5" fill="#ffd400" stroke="none"/>
+          <path d="M32 4v15M32 45v15M4 32h15M45 32h15"/>
+        </svg>
+      </span>
+      <span><span data-i18n="title1">সেন্সি</span> <span class="bhl" data-i18n="title2">খুঁজুন</span></span>
+    </div>
+    <div class="menuwrap">
+      <button class="dotbtn" id="menuBtn" type="button" onclick="return __menuTap(event)" aria-haspopup="true" aria-expanded="false" aria-label="Settings">⋮</button>
+      <div class="settingsmenu" id="settingsMenu" hidden>
+        <h2 data-i18n="settings">সেটিংস</h2>
+        <div class="setgroup">
+          <div class="glabel" data-i18n="themeLabel">থিম</div>
+          <div class="setseg" role="group" aria-label="Theme">
+            <button type="button" id="themeDark" data-i18n="darkMode">ডার্ক মোড</button>
+            <button type="button" id="themeLight" data-i18n="lightMode">লাইট মোড</button>
+          </div>
+        </div>
+        <div class="setgroup">
+          <div class="glabel" data-i18n="accentLabel">থিমের রঙ</div>
+          <div class="swatches" role="group" aria-label="Theme colour">
+            <button type="button" class="swatch sw-red" data-accent="red" aria-label="Red"><span>Red</span></button>
+            <button type="button" class="swatch sw-cyan" data-accent="cyan" aria-label="Cyan"><span>Cyan</span></button>
+            <button type="button" class="swatch sw-violet" data-accent="violet" aria-label="Violet"><span>Violet</span></button>
+            <button type="button" class="swatch sw-green on" data-accent="green" aria-label="Green"><span>Green</span></button>
+          </div>
+        </div>
+        <div class="setgroup">
+          <div class="glabel" data-i18n="langLabel">ভাষা</div>
+          <div class="setseg" role="group" aria-label="Language / ভাষা">
+            <button type="button" id="langBn">বাংলা</button>
+            <button type="button" id="langEn">English</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="biglogo">
+    <span class="biglogo-ring" aria-hidden="true">
+      <span class="logo-ripple r1"></span>
+      <span class="logo-ripple r2"></span>
+      <span class="logo-ripple r3"></span>
+      <svg viewBox="0 0 64 64" width="76" height="76" fill="none" stroke="#f3f6fc" stroke-width="3.4" stroke-linecap="round">
+        <circle class="logo-target" cx="32" cy="32" r="19"/>
+        <circle class="logo-core" cx="32" cy="32" r="5" fill="#ffd400" stroke="none"/>
+        <path d="M32 3v16M32 45v16M3 32h16M45 32h16"/>
+      </svg>
+      <span class="logo-flash"></span>
+      <span class="logo-spark s1"></span>
+      <span class="logo-spark s2"></span>
+      <span class="logo-spark s3"></span>
+      <span class="logo-spark s4"></span>
+      <span class="logo-bullet"></span>
+    </span>
+    <h1 class="biglogo-name"><span data-i18n="title1">সেন্সি</span> <span class="bhl" data-i18n="title2">খুঁজুন</span></h1>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="statProc">298</b><span data-i18n="statProc">প্রসেসর আছে</span></div>
+    <div class="stat"><b id="statGuns">48</b><span data-i18n="statGuns">গানের SPECIAL সেন্সি</span></div>
+    <div class="stat hot"><b>HIGH + LOW</b><span data-i18n="statBoth">দুই সেটই চালু</span></div>
+  </div>
+
+  <!-- 1. PROCESSOR -->
+  <div class="field">
+    <label class="flabel" id="f1label" for="procBtn">1. প্রসেসর বাছো</label>
+    <div class="dd" id="ddProc">
+      <button class="ddbtn" id="procBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="ddval" id="procVal">Snapdragon 7s Gen 4<small>হাই ডিভাইস · বেস General 180</small></span><span class="ddarrow" aria-hidden="true">▼</span>
+      </button>
+      <div class="ddpanel" id="procPanel" hidden role="listbox">
+        <div class="ddsearch">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="procSearch" type="search" autocomplete="off" aria-label="Processor">
+          <button class="clearbtn" id="clearBtn" type="button" data-i18n="clear">মুছো</button>
+        </div>
+        <div class="tierrow" id="tierFilter" role="group" aria-label="Device level filter"></div>
+        <p class="resultline" id="resultLine"></p>
+        <div id="procList"></div>
+      </div>
+    </div>
+    <p class="fnote" data-i18n="f1note">ড্রপডাউনে চাপ দিয়ে নাম বা শুধু নম্বর লিখে খুঁজো — যেমন G99, 680 বা 7s Gen 4। প্রসেসর বাছলেই RAM অটোমেটিক বসে যাবে।</p>
+  </div>
+
+  <!-- 2. RAM / ROM -->
+  <div class="field">
+    <label class="flabel" id="f2label" for="ramBtn">2. RAM / ROM বাছো</label>
+    <div class="dd" id="ddRam">
+      <button class="ddbtn" id="ramBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="ddval" id="ramVal">12GB / 256GB<small>সাধারণ সেন্সি · AUTO বসানো</small></span><span class="ddarrow" aria-hidden="true">▼</span>
+      </button>
+      <div class="ddpanel" id="ramPanel" hidden role="listbox"><div id="ramList"></div></div>
+    </div>
+    <p class="fnote" id="ramNote">এই লেভেলের প্রসেসরের ফোনগুলোতে যেসব <b>RAM / ROM ভ্যারিয়েন্ট</b> পাওয়া যায়, <b>সবগুলোই</b> নিচে দেওয়া আছে। সাধারণত <b>12GB / 256GB</b> থাকে — সেটাই <b>অটোমেটিক</b> বসানো। তোমার ফোনেরটা বেছে নাও, <b>সেন্সি সঙ্গে সঙ্গে বদলে যাবে</b> (কম RAM = বেশি সেন্সি, বেশি RAM = কম সেন্সি)।</p>
+  </div>
+
+  <!-- 3. GUN -->
+  <div class="field">
+    <label class="flabel" id="f3label" for="gunBtn">3. গান বাছো</label>
+    <div class="dd" id="ddGun">
+      <button class="ddbtn" id="gunBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="ddval" id="gunVal">সব গান (সাধারণ)<small>কোনো গান-অফসেট নেই · ±0</small></span><span class="ddarrow" aria-hidden="true">▼</span>
+      </button>
+      <div class="ddpanel" id="gunPanel" hidden role="listbox"><div id="gunList"></div></div>
+    </div>
+    <p class="fnote" data-i18n="f3note">সব গানের আলাদা SPECIAL সেন্সি — যে গান বাছবে, ফাইনাল সেন্সি ওই গান অনুযায়ী বদলে যাবে।</p>
+  </div>
+
+  <!-- 4. DRAG -->
+  <div class="field">
+    <label class="flabel" id="f4label" for="dragBtn">4. ড্র্যাগ স্টাইল</label>
+    <div class="dd" id="ddDrag">
+      <button class="ddbtn" id="dragBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="ddval" id="dragVal">মাঝারি<small>সাধারণ</small></span><span class="ddarrow" aria-hidden="true">▼</span>
+      </button>
+      <div class="ddpanel" id="dragPanel" hidden role="listbox"><div id="dragList"></div></div>
+    </div>
+    <p class="fnote" data-i18n="f4note">ধীরে টানলে সেন্সি বেশি, জোরে টানলে কম।</p>
+  </div>
+
+  <button class="ctabtn" id="calcBtn" type="button">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffd400" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+    <span data-i18n="calcBtn">সেন্সি দেখুন</span>
+  </button>
+
+  <!-- RESULT -->
+  <section class="result" id="detail" hidden>
+    <p class="r-kicker" data-i18n="s5">তোমার ফাইনাল সেন্সি</p>
+    <div class="r-tier" id="dTier"></div>
+    <div class="r-name" id="dName"></div>
+    <p class="r-summary" id="dSummary"></p>
+    <div class="special-badge">★ <span data-i18n="specialBadge">PRO TUNED HEADSHOT SET — HIGH + LOW দুইটাই ON</span></div>
+
+    <div class="selected-box">
+      <div class="selected-title" data-i18n="onNow">● তুমি এইগুলা সিলেক্ট করছো</div>
+      <p class="equation" id="equationLine"></p>
+      <div class="selected-grid" id="selectedGrid"></div>
+    </div>
+
+    <div class="gunbig" id="gunDetail"></div>
+
+    <div class="bothsets">
+      <div class="setbox high">
+        <span class="settag">HIGH</span>
+        <p class="setsub" data-i18n="highSub">হাই কোয়ালিটি সেট — ফাস্ট ড্র্যাগ, ওয়ান-ট্যাপ হেডের জন্য</p>
+        <div id="highBox"></div>
+        <button class="copybtn" id="copyHigh" type="button"></button>
+      </div>
+      <div class="setbox low">
+        <span class="settag">LOW</span>
+        <p class="setsub" data-i18n="lowSub">লো সেট — সব মান −8, কন্ট্রোল বেশি, স্প্রের জন্য</p>
+        <div id="lowBox"></div>
+        <button class="copybtn" id="copyLow" type="button"></button>
+      </div>
+    </div>
+
+    <p class="offsetline" id="offsetLine"></p>
+
+    <div class="aimbox">
+      <h3 data-i18n="aimTitle">ট্রেনিং গ্রাউন্ডে মিলিয়ে নাও</h3>
+      <p data-i18n="aimNote">ড্র্যাগ দিয়ে দেখো এইম কোথায় যাচ্ছে — তারপর ±3 করে ঠিক করো। HIGH আর LOW দুইটাই একসঙ্গে বদলাবে।</p>
+      <div class="aimbtns">
+        <button type="button" id="down" class="down"><span data-i18n="aimOver">এইম মাথার ওপরে যায়</span><b>−3</b></button>
+        <button type="button" id="up" class="up"><span data-i18n="aimUnder">মাথায় ওঠে না</span><b>+3</b></button>
+      </div>
+    </div>
+
+    <div class="gfx">
+      <span>Graphics: <b>Smooth</b></span>
+      <span>FPS: <b>High</b></span>
+      <span>Aim Precision: <b>Default</b></span>
+      <span>Game Turbo: <b>ON</b></span>
+    </div>
+
+    <p class="honest" data-i18n="honest"></p>
+  </section>
+
+
+
+  <footer class="devcredit">
+    <span class="dev-by">Developer by</span>
+    <span class="dev-name">Rafi Uzzaman</span>
+    <a class="dev-wa" href="https://wa.me/8801968159177" target="_blank" rel="noopener" aria-label="WhatsApp: 01968159177"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>01968159177</a>
+  </footer>
+</div>
+
+<!-- personal AI agent (bottom-right, glass) — centre colour follows the theme accent -->
+<button class="aibtn" id="aiBtn" type="button" onclick="return __aiTap(event)" aria-haspopup="dialog" aria-expanded="false" aria-label="AI">
+  <svg class="ai-cross" viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true">
+    <defs><linearGradient id="aiGradBtn" x1="0" y1="0" x2="64" y2="64"><stop offset="0" style="stop-color:var(--hot)"/><stop offset=".55" style="stop-color:var(--fire)"/><stop offset="1" style="stop-color:var(--amber)"/></linearGradient></defs>
+    <g stroke="#f3f6fc" stroke-width="3.4" stroke-linecap="round">
+      <circle cx="32" cy="32" r="20"/><path d="M32 3v13M32 48v13M3 32h13M48 32h13"/>
+    </g>
+    <circle cx="32" cy="32" r="12.5" fill="url(#aiGradBtn)" style="stroke:var(--yellow)" stroke-width="1.6"/>
+    <text x="32" y="36.5" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">AI</text>
+  </svg>
+  <span class="ai-dot" aria-hidden="true"></span>
+</button>
+<!-- Sensi AI full page: logo (tap = home) + title, results, chat box at the bottom -->
+<section class="aipanel" id="aiPanel" hidden role="dialog" aria-modal="true" aria-label="Sensi AI">
+  <div class="ai-page">
+    <div class="ai-topbar">
+      <button class="ai-logo-btn" id="aiLogo" type="button" onclick="return __aiHome(event)" aria-label="Home">
+        <svg viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true">
+          <defs><linearGradient id="aiGradHead" x1="0" y1="0" x2="64" y2="64"><stop offset="0" style="stop-color:var(--hot)"/><stop offset=".55" style="stop-color:var(--fire)"/><stop offset="1" style="stop-color:var(--amber)"/></linearGradient></defs>
+          <g stroke="#f3f6fc" stroke-width="3.4" stroke-linecap="round"><circle cx="32" cy="32" r="19"/><path d="M32 3v14M32 47v14M3 32h14M47 32h14"/></g>
+          <circle cx="32" cy="32" r="11" fill="url(#aiGradHead)" style="stroke:var(--yellow)" stroke-width="1.6"/>
+          <text x="32" y="36.5" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">AI</text>
+        </svg>
+      </button>
+      <h2 class="ai-title"><span data-i18n="aiTitle1">সেন্সি</span> <span class="bhl">AI</span></h2>
+      <div class="ai-counts" aria-label="Phones and processors">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><b id="aiCountPhones">1043</b></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg><b id="aiCountProcs">313</b></span>
+      </div>
+      <button class="ai-exit-btn" id="aiBack" type="button" onclick="return __aiHome(event)" aria-label="Back to home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span data-i18n="aiBack">ব্যাক</span>
+      </button>
+    </div>
+    <div class="ai-scroll" id="aiScroll">
+      <div id="aiResults" aria-live="polite"></div>
+    </div>
+    <form class="ai-chatbox" id="aiForm">
+      <input id="aiInput" type="text" inputmode="search" autocomplete="off" enterkeyhint="search">
+      <button class="ai-clear" id="aiClear" type="button" hidden aria-label="Clear">×</button>
+      <button class="ai-send" type="submit" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var groups=[
+['Snapdragon ','425,429,430,435,439,450,460,480,480+,625,626,632,636,4 Gen 1,4 Gen 2,4s Gen 2','660,662,665,670,675,678,680,685,690,695,710,712,720G,730,730G,732G,750G,6 Gen 1,6s Gen 3,6 Gen 3','765G,768G,778G,780G,782G,7 Gen 1,7+ Gen 2,7s Gen 2,7 Gen 3,7+ Gen 3,845,855,855+,860,865,870,888,888+,8 Gen 1,8+ Gen 1,8 Gen 2,8 Gen 3,8s Gen 3,8 Elite'],
+['MediaTek Helio ','A22,A25,P22,P35,G25,G35,G36,G37,G50','P60,P65,P70,P90,P95,G70,G80,G81,G85,G88,G90T,G91,G95,G96,G99,G100',''],
+['MediaTek Dimensity ','','700,720,800U,810,900,920,930,6020,6080,6100+,6300,7020,7025,7030,7050','1000+,1080,1100,1200,1300,7200,7300,8000,8050,8100,8200,8300,8400,9000,9200,9300,9400'],
+['Unisoc ','SC9863A,T310,T603,T606,T610,T612,T615,T616','T618,T620,T700,T760',''],
+['Exynos ','850,7870,7884,7904','9610,9611,1280,1330,1380','1480,1580,9810,9820,990,2100,2200,2400'],
+['Apple ','','A10,A11','A12,A13,A14,A15,A16,A17 Pro,A18,A18 Pro,A19,A19 Pro']];
+var extra=[
+['Snapdragon ','410,412,415,427,615,616,617','630,650,652,653,6s Gen 4,6 Gen 4','820,821,835,7s Gen 3,7s Gen 4,7 Gen 4,8s Gen 4,8 Gen 5,8 Elite Gen 5'],
+['MediaTek Helio ','A20','G200',''],
+['MediaTek Dimensity ','','6400,7060','7360,7400,8350,8450,9200+,9300+,9400+,9500'],
+['Unisoc ','','T750,T765,T7250','T820,T8200'],
+['Exynos ','','880,980','1680,2500'],
+['Google Tensor ','','','G1,G2,G3,G4,G5']];
+var phones=[];
+var extra2=[
+['Snapdragon ','200,208,210,212,400,401,402,403,405,408,600,602,603,605,608,610,618,620','778G+,801,805,808,810'],
+['MediaTek Helio ','P10,P15,P20,P25,P30,P40,G31,G32,G38,G40,G52,G57,G70,G80','G90',''],
+['MediaTek Dimensity ','','6125,7070,7300X,7400X,800,820','1000,1000C,1000L,8020,8250,8350,8450'],
+['Exynos ','7570,7580,7880,7885,7420','8890,8895,9825,1080','2600'],
+['Unisoc ','SC9832,SC9863','T770','T8300,T9300'],
+['Kirin ','659','710,710A,710F,810,820,820E,8000,960,970','980,985,990,9000,9000E,9000S,9000W,9000L,9010,9020'],
+['Apple ','A9','','A12X,A12Z']];
+var extra3=[
+['MediaTek Dimensity ','','','7350,9400e,7200 Pro,9000+'],
+['MediaTek Helio ','','G92',''],
+['Exynos ','','','2400e'],
+['Snapdragon ','','','778G+'],
+['Unisoc ','T7225','','']];
+/* processors from the reference phone list that were missing here,
+   each with its own sensi set below */
+var extra4=[
+['Snapdragon ','','6 Gen 5','865+,7 Gen 1 Accelerated Edition'],
+['MediaTek Helio ','','G99 Ultra,G100 Ultra,G200 Ultra',''],
+['MediaTek Dimensity ','','7025 Ultra','7200 Ultra,7300 Ultra,7400 Ultra,8100-Max,8300 Ultra,1200-AI'],
+['Apple ','','','A20 Pro'],
+['Kirin ','','','990 5G']];
+groups.concat(extra,extra2,extra3,extra4).forEach(function(g){
+  var brand=g[0];
+  for(var i=1;i<g.length;i++){
+    if(g[i]) g[i].split(',').forEach(function(n){ phones.push([brand+n, i-1]); });
+  }
+});
+
+/* SPECIAL / PRO TUNED set for every processor:
+   [General, Red Dot, 2x Scope, 4x Scope, Sniper Scope, Free Look, Fire Button %] */
+var SPECIAL_SETS={
+  "Snapdragon 425":[196,191,178,165,98,145,42],
+  "Snapdragon 429":[196,190,177,164,98,144,42],
+  "Snapdragon 430":[195,190,177,164,97,144,42],
+  "Snapdragon 435":[195,190,177,164,97,144,42],
+  "Snapdragon 439":[195,190,177,164,97,144,42],
+  "Snapdragon 450":[196,191,178,165,98,145,42],
+  "Snapdragon 460":[195,190,176,164,97,144,42],
+  "Snapdragon 480":[195,189,176,163,97,143,43],
+  "Snapdragon 480+":[195,189,176,163,97,143,43],
+  "Snapdragon 625":[194,188,175,162,96,142,43],
+  "Snapdragon 626":[194,188,175,162,96,142,43],
+  "Snapdragon 632":[194,188,175,162,96,142,43],
+  "Snapdragon 636":[194,188,175,162,96,142,43],
+  "Snapdragon 4 Gen 1":[195,189,176,163,97,143,43],
+  "Snapdragon 4 Gen 2":[195,189,176,163,97,143,43],
+  "Snapdragon 4s Gen 2":[195,190,177,164,97,144,42],
+  "Snapdragon 660":[187,181,169,157,94,137,44],
+  "Snapdragon 662":[187,181,168,156,93,137,44],
+  "Snapdragon 665":[187,181,168,156,93,137,44],
+  "Snapdragon 670":[187,180,168,156,93,137,44],
+  "Snapdragon 675":[187,180,168,155,93,137,44],
+  "Snapdragon 678":[187,180,168,155,93,137,44],
+  "Snapdragon 680":[186,180,167,155,93,136,45],
+  "Snapdragon 685":[186,180,167,155,93,136,45],
+  "Snapdragon 690":[186,179,167,154,93,136,45],
+  "Snapdragon 695":[186,179,167,154,93,136,45],
+  "Snapdragon 710":[186,179,166,153,92,136,45],
+  "Snapdragon 712":[186,179,166,153,92,136,45],
+  "Snapdragon 720G":[185,179,166,153,92,135,45],
+  "Snapdragon 730":[185,178,166,153,92,135,45],
+  "Snapdragon 730G":[185,178,165,152,92,135,45],
+  "Snapdragon 732G":[185,178,165,152,92,135,45],
+  "Snapdragon 750G":[185,178,165,152,92,135,45],
+  "Snapdragon 6 Gen 1":[187,181,169,156,93,137,44],
+  "Snapdragon 6s Gen 3":[188,182,170,158,94,138,44],
+  "Snapdragon 6 Gen 3":[186,180,167,154,93,136,45],
+  "Snapdragon 765G":[182,174,160,148,90,132,45],
+  "Snapdragon 768G":[181,173,159,147,90,131,45],
+  "Snapdragon 778G":[180,172,158,146,89,131,45],
+  "Snapdragon 780G":[180,172,158,146,89,130,45],
+  "Snapdragon 782G":[180,171,158,145,89,130,45],
+  "Snapdragon 7 Gen 1":[179,170,157,144,89,129,46],
+  "Snapdragon 7+ Gen 2":[177,168,155,142,88,128,46],
+  "Snapdragon 7s Gen 2":[181,173,159,147,90,131,45],
+  "Snapdragon 7 Gen 3":[178,169,156,143,88,129,46],
+  "Snapdragon 7+ Gen 3":[177,168,155,142,88,128,46],
+  "Snapdragon 845":[175,168,155,143,88,128,46],
+  "Snapdragon 855":[175,168,155,143,88,128,46],
+  "Snapdragon 855+":[175,168,154,142,88,128,46],
+  "Snapdragon 860":[175,167,154,142,88,127,46],
+  "Snapdragon 865":[174,167,154,142,88,127,46],
+  "Snapdragon 870":[174,167,153,141,88,127,46],
+  "Snapdragon 888":[174,166,153,141,88,126,46],
+  "Snapdragon 888+":[174,166,153,141,87,126,47],
+  "Snapdragon 8 Gen 1":[173,165,152,140,87,125,47],
+  "Snapdragon 8+ Gen 1":[173,165,152,140,87,125,47],
+  "Snapdragon 8 Gen 2":[173,165,151,139,87,125,47],
+  "Snapdragon 8 Gen 3":[173,165,151,139,86,125,47],
+  "Snapdragon 8s Gen 3":[174,166,152,140,87,126,47],
+  "Snapdragon 8 Elite":[172,164,150,138,86,124,47],
+  "MediaTek Helio A22":[196,191,178,165,98,145,42],
+  "MediaTek Helio A25":[196,191,177,164,98,145,42],
+  "MediaTek Helio P22":[196,191,177,164,97,145,42],
+  "MediaTek Helio P35":[196,191,177,164,97,145,42],
+  "MediaTek Helio G25":[196,190,176,163,97,144,43],
+  "MediaTek Helio G35":[193,186,172,160,95,140,44],
+  "MediaTek Helio G36":[195,190,176,163,96,144,43],
+  "MediaTek Helio G37":[195,189,175,162,96,143,43],
+  "MediaTek Helio G50":[195,189,175,162,96,143,43],
+  "MediaTek Helio P60":[188,182,170,158,94,138,44],
+  "MediaTek Helio P65":[188,182,170,158,94,138,44],
+  "MediaTek Helio P70":[188,182,169,157,94,138,44],
+  "MediaTek Helio P90":[188,182,169,157,94,138,44],
+  "MediaTek Helio P95":[188,182,169,156,94,138,44],
+  "MediaTek Helio G70":[188,182,168,156,93,138,44],
+  "MediaTek Helio G80":[188,182,168,156,93,138,44],
+  "MediaTek Helio G81":[188,181,168,155,93,138,44],
+  "MediaTek Helio G85":[188,181,168,155,93,138,44],
+  "MediaTek Helio G88":[187,181,167,155,93,137,45],
+  "MediaTek Helio G90T":[187,180,167,154,93,137,45],
+  "MediaTek Helio G91":[187,180,167,154,93,137,45],
+  "MediaTek Helio G95":[187,180,166,154,92,137,45],
+  "MediaTek Helio G96":[187,180,166,153,92,137,45],
+  "MediaTek Helio G99":[186,180,166,153,92,136,45],
+  "MediaTek Helio G100":[186,179,165,152,92,136,45],
+  "MediaTek Dimensity 700":[188,182,170,158,94,138,44],
+  "MediaTek Dimensity 720":[188,182,170,158,94,138,44],
+  "MediaTek Dimensity 800U":[188,182,169,157,94,138,44],
+  "MediaTek Dimensity 810":[187,182,169,157,94,137,44],
+  "MediaTek Dimensity 900":[187,182,169,156,94,137,44],
+  "MediaTek Dimensity 920":[187,182,168,156,93,137,44],
+  "MediaTek Dimensity 930":[187,182,168,156,93,137,44],
+  "MediaTek Dimensity 6020":[187,181,168,155,93,137,44],
+  "MediaTek Dimensity 6080":[186,181,168,155,93,136,44],
+  "MediaTek Dimensity 6100+":[186,181,167,155,93,136,45],
+  "MediaTek Dimensity 6300":[186,180,167,154,93,136,45],
+  "MediaTek Dimensity 7020":[186,180,166,154,92,136,45],
+  "MediaTek Dimensity 7025":[186,180,166,153,92,136,45],
+  "MediaTek Dimensity 7030":[185,180,166,153,92,135,45],
+  "MediaTek Dimensity 7050":[185,179,165,152,92,135,45],
+  "MediaTek Dimensity 1000+":[182,174,160,148,90,132,45],
+  "MediaTek Dimensity 1080":[182,174,160,148,90,132,45],
+  "MediaTek Dimensity 1100":[181,174,159,147,90,132,45],
+  "MediaTek Dimensity 1200":[181,174,159,147,90,131,45],
+  "MediaTek Dimensity 1300":[181,174,159,146,90,131,45],
+  "MediaTek Dimensity 7200":[180,173,158,146,89,131,45],
+  "MediaTek Dimensity 7300":[180,173,158,146,89,130,45],
+  "MediaTek Dimensity 8000":[179,172,157,145,89,130,46],
+  "MediaTek Dimensity 8050":[179,171,157,144,89,130,46],
+  "MediaTek Dimensity 8100":[179,171,157,144,89,129,46],
+  "MediaTek Dimensity 8200":[178,170,156,144,88,129,46],
+  "MediaTek Dimensity 8300":[178,170,156,143,88,129,46],
+  "MediaTek Dimensity 8400":[177,169,155,142,88,128,46],
+  "MediaTek Dimensity 9000":[176,169,156,144,89,129,46],
+  "MediaTek Dimensity 9200":[175,169,155,143,89,128,46],
+  "MediaTek Dimensity 9300":[174,168,153,141,88,127,46],
+  "MediaTek Dimensity 9400":[173,166,152,140,87,125,47],
+  "Unisoc SC9863A":[196,191,178,165,98,145,42],
+  "Unisoc T310":[196,191,178,165,98,145,42],
+  "Unisoc T603":[196,190,177,164,97,145,42],
+  "Unisoc T606":[196,190,177,164,97,145,42],
+  "Unisoc T610":[196,189,176,163,97,144,43],
+  "Unisoc T612":[196,189,176,163,97,144,43],
+  "Unisoc T615":[195,188,175,162,96,143,43],
+  "Unisoc T616":[195,188,175,162,96,143,43],
+  "Unisoc T618":[188,182,170,158,94,138,44],
+  "Unisoc T620":[188,181,169,157,94,138,44],
+  "Unisoc T700":[188,181,168,156,93,138,44],
+  "Unisoc T760":[187,179,167,154,93,137,45],
+  "Exynos 850":[196,191,178,165,98,145,42],
+  "Exynos 7870":[195,190,177,164,97,144,42],
+  "Exynos 7884":[195,189,176,163,97,143,43],
+  "Exynos 7904":[194,188,175,162,96,142,43],
+  "Exynos 9610":[187,181,168,156,93,137,44],
+  "Exynos 9611":[186,180,168,155,93,136,44],
+  "Exynos 1280":[186,179,167,154,93,136,45],
+  "Exynos 1330":[186,179,166,153,92,136,45],
+  "Exynos 1380":[185,178,165,152,92,135,45],
+  "Exynos 1480":[182,174,160,148,90,132,45],
+  "Exynos 1580":[180,171,158,145,89,130,46],
+  "Exynos 9810":[175,168,155,143,88,128,46],
+  "Exynos 9820":[175,167,154,142,88,127,46],
+  "Exynos 990":[176,169,156,144,89,129,46],
+  "Exynos 2100":[174,166,153,141,88,126,46],
+  "Exynos 2200":[173,166,152,140,87,126,47],
+  "Exynos 2400":[173,165,151,139,86,125,47],
+  "Apple A10":[187,181,170,158,94,137,44],
+  "Apple A11":[185,178,165,152,92,135,45],
+  "Apple A12":[181,173,160,148,90,131,45],
+  "Apple A13":[178,170,158,145,89,129,46],
+  "Apple A14":[177,168,155,142,88,128,46],
+  "Apple A15":[175,168,156,144,89,128,46],
+  "Apple A16":[174,167,155,143,88,127,46],
+  "Apple A17 Pro":[174,166,154,142,88,126,46],
+  "Apple A18":[173,166,153,141,88,126,46],
+  "Apple A18 Pro":[172,165,152,140,87,125,47],
+  "Apple A19":[172,164,151,139,86,124,47],
+  "Apple A19 Pro":[172,164,150,138,86,124,47],
+  "Snapdragon 410":[196,191,178,165,98,145,42],
+  "Snapdragon 412":[196,191,178,165,98,145,42],
+  "Snapdragon 415":[196,191,178,165,98,145,42],
+  "Snapdragon 427":[196,190,177,164,98,144,42],
+  "Snapdragon 615":[195,189,176,163,97,143,43],
+  "Snapdragon 616":[194,189,176,163,96,143,43],
+  "Snapdragon 617":[194,189,176,163,96,143,43],
+  "Snapdragon 630":[188,182,170,158,94,138,44],
+  "Snapdragon 650":[188,182,170,158,94,138,44],
+  "Snapdragon 652":[188,182,169,157,94,138,44],
+  "Snapdragon 653":[188,181,169,157,94,138,44],
+  "Snapdragon 6s Gen 4":[187,181,169,157,94,137,44],
+  "Snapdragon 6 Gen 4":[186,179,166,154,93,136,45],
+  "Snapdragon 820":[176,169,156,144,89,129,46],
+  "Snapdragon 821":[176,169,156,144,89,129,46],
+  "Snapdragon 835":[176,168,155,143,89,128,46],
+  "Snapdragon 7s Gen 3":[179,171,157,145,89,130,46],
+  "Snapdragon 7s Gen 4":[180,172,158,145,90,130,45],
+  "Snapdragon 7 Gen 4":[178,169,156,143,88,129,46],
+  "Snapdragon 8s Gen 4":[173,166,152,140,87,126,47],
+  "Snapdragon 8 Gen 5":[172,165,151,139,86,125,47],
+  "Snapdragon 8 Elite Gen 5":[172,164,150,138,86,124,47],
+  "MediaTek Helio A20":[196,191,178,165,98,145,42],
+  "MediaTek Helio G200":[186,179,165,152,92,136,45],
+  "MediaTek Dimensity 6400":[186,180,167,154,93,136,45],
+  "MediaTek Dimensity 7060":[185,179,165,152,92,135,45],
+  "MediaTek Dimensity 7360":[180,172,158,145,89,130,45],
+  "MediaTek Dimensity 7400":[180,172,158,145,89,130,46],
+  "MediaTek Dimensity 8350":[178,170,156,143,88,128,46],
+  "MediaTek Dimensity 8450":[177,169,155,142,88,128,46],
+  "MediaTek Dimensity 9200+":[175,169,154,142,88,128,46],
+  "MediaTek Dimensity 9300+":[174,167,153,141,87,126,47],
+  "MediaTek Dimensity 9400+":[173,166,151,139,86,125,47],
+  "MediaTek Dimensity 9500":[172,165,150,138,86,124,47],
+  "Unisoc T750":[188,180,168,155,93,138,44],
+  "Unisoc T765":[186,179,166,153,92,136,45],
+  "Unisoc T7250":[186,178,165,152,92,136,45],
+  "Unisoc T820":[182,174,160,148,90,132,45],
+  "Unisoc T8200":[178,168,155,142,88,129,46],
+  "Exynos 880":[188,182,170,158,94,138,44],
+  "Exynos 980":[188,181,169,157,94,138,44],
+  "Exynos 1680":[177,168,155,142,88,128,46],
+  "Exynos 2500":[172,164,150,138,86,124,47],
+  "Google Tensor G1":[181,174,160,148,90,132,45],
+  "Google Tensor G2":[177,168,155,142,88,128,46],
+  "Google Tensor G3":[175,169,156,144,89,129,46],
+  "Google Tensor G4":[173,166,153,141,88,126,46],
+  "Google Tensor G5":[172,164,150,138,86,124,47],
+  "Apple A20 Pro":[172,164,150,138,86,124,47],
+  "Kirin 990 5G":[175,168,155,143,88,128,46],
+  "MediaTek Dimensity 1200-AI":[181,174,159,147,90,131,45],
+  "MediaTek Dimensity 7025 Ultra":[185,179,165,152,92,135,45],
+  "MediaTek Dimensity 7200 Ultra":[180,172,158,145,89,130,45],
+  "MediaTek Dimensity 7300 Ultra":[180,172,158,145,89,130,45],
+  "MediaTek Dimensity 7400 Ultra":[179,171,157,144,89,130,46],
+  "MediaTek Dimensity 8100-Max":[179,171,157,144,89,129,46],
+  "MediaTek Dimensity 8300 Ultra":[177,169,155,142,88,128,46],
+  "MediaTek Helio G99 Ultra":[185,179,165,152,92,135,45],
+  "MediaTek Helio G100 Ultra":[185,178,165,152,92,135,45],
+  "MediaTek Helio G200 Ultra":[185,178,165,152,92,135,45],
+  "Snapdragon 6 Gen 5":[185,178,165,152,92,135,45],
+  "Snapdragon 7 Gen 1 Accelerated Edition":[179,170,157,144,89,129,46],
+  "Snapdragon 865+":[174,167,154,141,88,127,46]
+};
+
+
+/* every processor gets its own sensi set — fill any missing one by tier */
+(function(){
+  var seen={},dedup=[];
+  phones.forEach(function(p){if(!seen[p[0]]){seen[p[0]]=1;dedup.push(p);}});
+  phones=dedup;
+  var base=[[195,190,177,164,97,144,42],[186,180,167,154,93,136,45],[179,171,157,145,89,130,46]];
+  var flag=[173,165,151,139,87,125,47];
+  var flagNames=['Kirin 9000','Kirin 9000S','Kirin 9010','Kirin 9020','Exynos 2600','Apple A12X','Apple A12Z','MediaTek Dimensity 9400e','MediaTek Dimensity 9000+','Exynos 2400e'];
+  phones.forEach(function(p){
+    if(SPECIAL_SETS[p[0]])return;
+    var v=(flagNames.indexOf(p[0])>-1?flag:base[p[1]]).slice();
+    var h=0;for(var i=0;i<p[0].length;i++)h+=p[0].charCodeAt(i);
+    v[0]+= (h%3)-1; v[1]+= (h%3)-1;
+    SPECIAL_SETS[p[0]]=v;
+  });
+  /* Kirin hand-tuned */
+  SPECIAL_SETS['Kirin 710']=[188,182,170,158,94,138,44];
+  SPECIAL_SETS['Kirin 810']=[183,175,161,149,90,132,45];
+  SPECIAL_SETS['Kirin 820']=[181,173,159,147,90,131,45];
+  SPECIAL_SETS['Kirin 9000']=[174,166,153,141,88,126,46];
+  SPECIAL_SETS['Kirin 9010']=[173,165,152,140,87,125,47];
+  SPECIAL_SETS['Kirin 9020']=[173,165,151,139,87,125,47];
+  SPECIAL_SETS['Kirin 820E']=[182,174,160,148,90,132,45];
+  SPECIAL_SETS['Kirin 8000']=[183,175,161,149,90,132,45];
+  SPECIAL_SETS['Kirin 960']=[182,174,160,148,90,132,45];
+  SPECIAL_SETS['Kirin 970']=[181,173,159,147,90,131,45];
+  SPECIAL_SETS['Kirin 9000E']=[176,168,154,142,88,127,46];
+  SPECIAL_SETS['Kirin 9000W']=[175,167,153,141,88,126,46];
+  SPECIAL_SETS['Kirin 9000L']=[177,169,155,143,88,128,46];
+})();
+
+/* ===== i18n : ONLY Bangla + English ===== */
+var I18N={
+ bn:{
+  settings:'সেটিংস', themeLabel:'থিম', darkMode:'🌙 ডার্ক মোড', lightMode:'☀️ লাইট মোড', langLabel:'ভাষা',
+  startBtn:'সেন্সি খুঁজুন', next:'পরের ধাপ →', back:'← পিছনে', seeSensi:'আমার সেন্সি দেখো →', restart:'আবার শুরু থেকে খুঁজুন',
+  landingNote:'প্রসেসর → RAM/ROM → গান → ড্র্যাগ — একে একে বাছলেই শেষে তোমার HIGH + LOW সেন্সি পেয়ে যাবে।', badge:'PRO TUNED • HIGH + LOW দুই সেটই ON',
+  title1:'সেন্সি', title2:'খুঁজুন',
+  heroSub:'নিচের বাটনে চাপ দাও, তারপর একে একে বাছো — <b>প্রসেসর</b>, RAM/ROM, গান আর ড্র্যাগ। শেষ পৃষ্ঠায় তোমার সব ডিটেইলসসহ ফাইনাল সেন্সি পাবে, <b>HIGH আর LOW দুই সেটই চালু</b> থাকবে। প্রতিটা প্রসেসর আর প্রতিটা গানের জন্য আলাদা PRO TUNED সেট বসানো আছে।',
+  statProc:'প্রসেসর আছে', statGuns:'গানের SPECIAL সেন্সি', statBoth:'দুই সেটই চালু',
+  s1:'প্রথমে প্রসেসর বাছো',
+  s1note:'নাম বা শুধু নম্বর লিখলেই হবে — যেমন G99, 680 বা 7s Gen 4। প্রসেসর বেছে নিচের “পরের ধাপ” বাটনে চাপ দাও।',
+  clear:'মুছো', quick:'তাড়াতাড়ি:', searchPh:'যেমন: G99 বা 680 বা 7s Gen 4',
+  allLevels:'সব লেভেল', tiers:['লো ডিভাইস','মিড ডিভাইস','হাই ডিভাইস'], flagship:'ফ্ল্যাগশিপ ডিভাইস',
+  showing:function(n){return '<b>'+n+'টি</b> প্রসেসর দেখানো হচ্ছে — প্রতিটার নিজের PRO TUNED সেট আছে, যেটা দরকার সেটাতে চাপ দাও';},
+  notFound:'পাওয়া যায়নি', notFoundNote:'শুধু নম্বরটা লিখে দেখুন, যেমন 680।',
+  chosen:'বাছাই করা প্রসেসর:', baseGeneral:'বেস General',
+  s2:'তোমার ফোনের RAM / ROM বাছো',
+  ramNote:function(proc,ram){return 'এই লেভেলের প্রসেসরের ফোনগুলোতে যেসব <b>RAM / ROM ভ্যারিয়েন্ট</b> পাওয়া যায়, <b>সবগুলোই</b> নিচে দেওয়া আছে। সাধারণত <b>'+ram+'</b> থাকে — সেটাই <b>অটোমেটিক</b> বসানো। তোমার ফোনেরটা বেছে নাও, <b>সেন্সি সঙ্গে সঙ্গে বদলে যাবে</b> (কম RAM = বেশি সেন্সি, বেশি RAM = কম সেন্সি)।';},
+  ramAuto:'AUTO বসানো', ramManual:'নিজে বদলেছো',
+  ramOffset:function(v){return v===0?'সাধারণ সেন্সি':'সেন্সি '+signed(v);}, ramAutoTag:' · AUTO',
+  s3:'গান বাছো — সব গানের আলাদা SPECIAL সেন্সি',
+  s3note:'যে গানে চাপ দেবে, শুধু ওই গানের জন্যই আলাদা SPECIAL সেন্সি নিচে দেখাবে — আর ফাইনাল সেন্সিও ওই গান অনুযায়ী বদলে যাবে।',
+  gunCats:{all:'সব গান',shotgun:'শটগান',pistol:'পিস্তল',marksman:'মার্কসম্যান',sniper:'স্নাইপার',ar:'রাইফেল (AR)',smg:'SMG',lmg:'LMG',special:'স্পেশাল'},
+  allGuns:'সব গান (সাধারণ)', allGunsCat:'কোনো গান-অফসেট নেই',
+  gunBigLabel:'তোমার বাছাই করা গান',
+  s4:'তোমার ড্র্যাগ ঠিক করো',
+  s4note:'ধীরে টানলে সেন্সি বেশি, জোরে টানলে কম — বেছে “আমার সেন্সি দেখো” চাপ দিলেই সব ডিটেইলসসহ ফাইনাল সেন্সি আসবে।',
+  drags:[['ধীরে টানি','+6 সেন্সি'],['মাঝারি','সাধারণ'],['জোরে টানি','−6 সেন্সি']],
+  s5:'তোমার ফাইনাল সেন্সি',
+  specialBadge:'PRO TUNED HEADSHOT SET — HIGH + LOW দুইটাই ON',
+  onNow:'● তুমি এইগুলা সিলেক্ট করছো',
+  highSub:'হাই কোয়ালিটি সেট — ফাস্ট ড্র্যাগ, ওয়ান-ট্যাপ হেডের জন্য',
+  lowSub:'লো সেট — সব মান −8, কন্ট্রোল বেশি, স্প্রের জন্য',
+  copyHigh:'HIGH সেন্সি কপি করুন', copyLow:'LOW সেন্সি কপি করুন',
+  sublabels:['সাধারণ ড্র্যাগ','কাছের স্প্রে','মাঝারি দূরত্ব','দূরের শট','স্নাইপার','চারদিক দেখা'],
+  fireLabel:'Fire Button', fireSub:'ফায়ার বাটনের সাইজ',
+  aimTitle:'ট্রেনিং গ্রাউন্ডে মিলিয়ে নাও',
+  aimNote:'ড্র্যাগ দিয়ে দেখো এইম কোথায় যাচ্ছে — তারপর ±3 করে ঠিক করো। HIGH আর LOW দুইটাই একসঙ্গে বদলাবে।',
+  aimOver:'এইম মাথার ওপরে যায়', aimUnder:'মাথায় ওঠে না',
+  aimNone:'ঠিক করা নেই (0)', offsetDone:'এইম অনুযায়ী ঠিক করা হয়েছে:', offsetReset:'আগের সেটে ফিরো',
+  selProc:'প্রসেসর', selLevel:'ডিভাইস লেভেল', selRam:'RAM / ROM', selGun:'গান', selDrag:'ড্র্যাগ অপশন',
+  selSets:'সেন্সি সেট', selSetsVal:'HIGH + LOW (দুইটাই ON)', selAim:'Aim ঠিক করা',
+  equation:function(proc,ram,gun,drag,aim){return '<b>'+proc+'</b> + <b>'+ram+'</b> + <b>'+gun+'</b> + <b>'+drag+' ড্র্যাগ</b> + <b>Aim '+aim+'</b> <span class="eq">=</span> নিচের HIGH + LOW সেন্সি';},
+  summary:function(g,f){return 'PRO TUNED বেস General <b>'+g+'</b> · বেস Fire Button <b>'+f+'%</b> — পিছনে গিয়ে যেকোনো অপশন বদলালেই এই সেন্সি লাইভ বদলে যাবে।';},
+  honest:'সেন্সি বসিয়ে ট্রেনিংয়ে ড্র্যাগ মিলিয়ে নাও — হেডশটের ১০০% নিশ্চয়তা কোনো সেন্সিতেই নেই। Garena পেইড সেন্সি বিক্রি করে না; পেইড সেন্সি/প্যানেল মানেই স্ক্যাম বা হ্যাক, অ্যাকাউন্ট ব্যান হতে পারে।',
+  footTitle:'সেন্সি কীভাবে হিসাব হয়',
+  footText:'প্রসেসর + RAM + গান + ড্র্যাগ = তোমার সেন্সি।',
+  copied:'কপি হয়েছে ✓ — এখন গেমে বসিয়ে দাও', copyFail:'কপি করা গেল না, মানগুলো লিখে নিন।',
+  aimDownToast:'সব মান −3 করা হলো — আবার ড্র্যাগ দিয়ে দেখো',
+  aimUpToast:'সব মান +3 করা হলো — আবার ড্র্যাগ দিয়ে দেখো',
+  copyHead:function(variant,proc){return variant+' PRO TUNED HEADSHOT SET — '+proc;}
+ },
+ en:{
+  settings:'Settings', themeLabel:'Theme', darkMode:'🌙 Dark mode', lightMode:'☀️ Light mode', langLabel:'Language',
+  startBtn:'Find my sensi', next:'Next →', back:'← Back', seeSensi:'See my sensi →', restart:'Start again',
+  landingNote:'Processor → RAM/ROM → Gun → Drag — pick one by one and get your HIGH + LOW sensi at the end.', badge:'PRO TUNED • HIGH + LOW BOTH ON',
+  title1:'Sensi', title2:'খুঁজুন',
+  heroSub:'Tap the button below, then pick one by one — <b>processor</b>, RAM/ROM, gun and drag. The last page shows all your details with the final sensitivity, <b>both HIGH and LOW sets always ON</b>. Every processor and every gun has its own PRO TUNED set.',
+  statProc:'processors', statGuns:'guns with SPECIAL sensi', statBoth:'both sets ON',
+  s1:'First, pick your processor',
+  s1note:'Type the name or just the number — like G99, 680 or 7s Gen 4. Pick your processor, then tap Next below.',
+  clear:'Clear', quick:'Quick:', searchPh:'e.g. G99 or 680 or 7s Gen 4',
+  allLevels:'All levels', tiers:['Low device','Mid device','High device'], flagship:'Flagship device',
+  showing:function(n){return 'Showing <b>'+n+'</b> processors — each has its own PRO TUNED set, tap the one you need';},
+  notFound:'Not found', notFoundNote:'Try typing just the number, like 680.',
+  chosen:'Selected processor:', baseGeneral:'base General',
+  s2:'Pick your phone RAM / ROM',
+  ramNote:function(proc,ram){return '<b>All RAM / ROM variants</b> found on phones with this level of processor are shown below. The usual one, <b>'+ram+'</b>, is set <b>automatically</b>. Pick yours and the <b>sensitivity changes instantly</b> (less RAM = higher sensi, more RAM = lower sensi).';},
+  ramAuto:'AUTO set', ramManual:'Changed by you',
+  ramOffset:function(v){return v===0?'Normal sensi':'Sensi '+signed(v);}, ramAutoTag:' · AUTO',
+  s3:'Pick a gun — every gun has its own SPECIAL sensi',
+  s3note:'Tap a gun and its own SPECIAL sensitivity shows below — and the final sensitivity changes for that gun too.',
+  gunCats:{all:'All guns',shotgun:'Shotgun',pistol:'Pistol',marksman:'Marksman',sniper:'Sniper',ar:'Rifle (AR)',smg:'SMG',lmg:'LMG',special:'Special'},
+  allGuns:'All guns (general)', allGunsCat:'No gun offset',
+  gunBigLabel:'Your selected gun',
+  s4:'Set your drag',
+  s4note:'Slow drag needs higher sensi, fast drag needs lower — pick one and tap “See my sensi” for the final page with all details.',
+  drags:[['Slow drag','+6 sensi'],['Medium','Normal'],['Fast drag','−6 sensi']],
+  s5:'Your final sensitivity',
+  specialBadge:'PRO TUNED HEADSHOT SET — HIGH + LOW BOTH ON',
+  onNow:'● You selected these',
+  highSub:'High-quality set — fast drag, for one-tap heads',
+  lowSub:'Low set — all values −8, more control, for spray',
+  copyHigh:'Copy HIGH sensi', copyLow:'Copy LOW sensi',
+  sublabels:['General drag','Close spray','Mid range','Long shot','Sniper','Look around'],
+  fireLabel:'Fire Button', fireSub:'Fire button size',
+  aimTitle:'Fine-tune in the Training Ground',
+  aimNote:'Drag and see where your aim goes — then adjust by ±3. HIGH and LOW change together.',
+  aimOver:'Aim goes over the head', aimUnder:'Aim does not reach the head',
+  aimNone:'Not adjusted (0)', offsetDone:'Adjusted for your aim:', offsetReset:'Back to original set',
+  selProc:'Processor', selLevel:'Device level', selRam:'RAM / ROM', selGun:'Gun', selDrag:'Drag option',
+  selSets:'Sensi sets', selSetsVal:'HIGH + LOW (both ON)', selAim:'Aim adjustment',
+  equation:function(proc,ram,gun,drag,aim){return '<b>'+proc+'</b> + <b>'+ram+'</b> + <b>'+gun+'</b> + <b>'+drag+'</b> + <b>Aim '+aim+'</b> <span class="eq">=</span> the HIGH + LOW sensi below';},
+  summary:function(g,f){return 'PRO TUNED base General <b>'+g+'</b> · base Fire Button <b>'+f+'%</b> — go back and change any option and this sensi updates live.';},
+  honest:'Enter the sensi and tune it with your drag in Training — no sensi guarantees 100% headshots. Garena does not sell paid sensi; paid sensi/panels are scams or hacks that can get your account banned.',
+  footTitle:'How the sensi is calculated',
+  footText:'Processor + RAM + gun + drag = your sensi.',
+  copied:'Copied ✓ — now enter it in the game', copyFail:'Copy failed, please note the values down.',
+  aimDownToast:'All values −3 — drag and check again',
+  aimUpToast:'All values +3 — drag and check again',
+  copyHead:function(variant,proc){return variant+' PRO TUNED HEADSHOT SET — '+proc;}
+ }
+};
+
+
+/* ===== ALL RAM / ROM variants for phones of each processor tier =====
+   variant = [RAM GB, ROM label, sensi offset]; auto = typical variant, set automatically.
+   Less RAM = higher sensi, more RAM = lower sensi. Selecting a variant changes sensi. */
+var RAM_BY_TIER=[
+  {auto:5,variants:[[1,'8GB',5],[1,'16GB',5],[2,'16GB',4],[2,'32GB',4],[3,'32GB',0],[3,'64GB',0],
+    [4,'32GB',-2],[4,'64GB',-2],[4,'128GB',-2],[6,'64GB',-4],[6,'128GB',-4],[8,'128GB',-5]]},
+  {auto:5,variants:[[3,'32GB',4],[3,'64GB',4],[4,'64GB',3],[4,'128GB',3],[6,'64GB',0],[6,'128GB',0],
+    [6,'256GB',0],[8,'128GB',-3],[8,'256GB',-3],[12,'128GB',-5],[12,'256GB',-5],[12,'512GB',-5]]},
+  {auto:4,variants:[[6,'128GB',5],[8,'128GB',3],[8,'256GB',3],[12,'128GB',0],[12,'256GB',0],[12,'512GB',0],
+    [16,'256GB',-3],[16,'512GB',-3],[16,'1TB',-3]]}
+];
+var DRAG_VALUES=[6,0,-6];
+
+/* ===== ALL Free Fire guns — each with its own SPECIAL offset =====
+   off = [General, Red Dot, 2x, 4x, Sniper, Free Look] added to the processor set */
+var CAT_COLORS={shotgun:'#ff2e4d',pistol:'#ffb300',marksman:'#8b5cf6',sniper:'#22d3ee',ar:'#38bdf8',smg:'#22c55e',lmg:'#f97316',special:'#e879f9',all:'#c7d2e6'};
+var CAT_TIPS={
+ shotgun:{bn:'কাছে গিয়ে ছোট ড্র্যাগে মাথায় টানো — General বেশি রাখা হয়েছে যাতে এক শটেই হেড ওঠে।',en:'Get close and use a short drag to the head — General is raised so one shot lifts to the head.'},
+ pistol:{bn:'ওয়ান-ট্যাপ পিস্তল — Red Dot বাড়ানো হয়েছে, বুক থেকে ছোট ড্র্যাগেই হেড।',en:'One-tap pistol — Red Dot is raised, a short drag from the chest hits the head.'},
+ marksman:{bn:'দূরের শটে কন্ট্রোল দরকার — 2x/4x কমানো হয়েছে যাতে এইম মাথা ছাড়িয়ে না যায়।',en:'Long shots need control — 2x/4x are lowered so the aim does not fly past the head.'},
+ sniper:{bn:'স্নাইপারে স্থির এইম জরুরি — Sniper Scope অনেক কম রাখা হয়েছে।',en:'Snipers need a steady aim — Sniper Scope is kept much lower.'},
+ ar:{bn:'রাইফেল স্প্রে + ড্র্যাগ দুটোই — ব্যালান্সড অফসেট, মাঝারি ড্র্যাগে হেড ওঠে।',en:'Rifle spray + drag — balanced offset, a medium drag lifts to the head.'},
+ smg:{bn:'কাছের ফাইটে ফাস্ট ড্র্যাগ — General আর Red Dot দুটোই বাড়ানো হয়েছে।',en:'Fast drag for close fights — both General and Red Dot are raised.'},
+ lmg:{bn:'ভারী গান, স্প্রে কন্ট্রোলের জন্য সেন্সি একটু কম রাখা হয়েছে।',en:'Heavy gun — sensi is kept a little lower for spray control.'},
+ special:{bn:'স্পেশাল গানের জন্য আলাদা করে টিউন করা অফসেট।',en:'Offset tuned separately for this special gun.'},
+ all:{bn:'সব গানের জন্য সাধারণ সেট — কোনো গান-অফসেট নেই। নির্দিষ্ট গান বাছলে ওই গানের SPECIAL সেন্সি পাবে।',en:'General set for all guns — no gun offset. Pick a specific gun for its SPECIAL sensi.'}
+};
+var GUNS=[
+ {n:'__ALL__',cat:'all',off:[0,0,0,0,0,0],fire:0},
+ /* Shotguns */
+ {n:'M1887',cat:'shotgun',off:[5,3,0,0,0,0],fire:-2},
+ {n:'M1014',cat:'shotgun',off:[4,3,0,0,0,0],fire:-1},
+ {n:'SPAS12',cat:'shotgun',off:[3,2,0,0,0,0],fire:0},
+ {n:'MAG-7',cat:'shotgun',off:[4,2,0,0,0,0],fire:-1},
+ {n:'M590',cat:'shotgun',off:[3,3,0,0,0,0],fire:0},
+ /* Pistols */
+ {n:'Desert Eagle',cat:'pistol',off:[2,4,2,0,0,0],fire:-1},
+ {n:'M500',cat:'pistol',off:[1,3,2,0,0,0],fire:0},
+ {n:'G18',cat:'pistol',off:[2,3,0,0,0,0],fire:0},
+ {n:'USP',cat:'pistol',off:[1,2,0,0,0,0],fire:1},
+ {n:'M1917',cat:'pistol',off:[1,3,1,0,0,0],fire:0},
+ {n:'Hand Cannon',cat:'pistol',off:[2,4,2,1,0,0],fire:-2},
+ /* Marksman */
+ {n:'Woodpecker',cat:'marksman',off:[0,0,-4,-3,0,0],fire:0},
+ {n:'AC80',cat:'marksman',off:[0,-2,-3,-5,0,0],fire:0},
+ {n:'SVD',cat:'marksman',off:[-2,-2,-4,-4,0,0],fire:1},
+ {n:'VSK94',cat:'marksman',off:[-1,-1,-3,-4,0,0],fire:0},
+ /* Snipers */
+ {n:'AWM',cat:'sniper',off:[-4,-4,-6,-6,-8,0],fire:2},
+ {n:'Kar98k',cat:'sniper',off:[-3,-3,-5,-5,-7,0],fire:1},
+ {n:'M82B',cat:'sniper',off:[-4,-4,-6,-6,-8,0],fire:2},
+ {n:'M24',cat:'sniper',off:[-3,-3,-5,-6,-7,0],fire:1},
+ /* AR / rifles */
+ {n:'AK47',cat:'ar',off:[2,1,0,0,0,0],fire:-1},
+ {n:'M4A1',cat:'ar',off:[0,1,-1,-1,0,0],fire:0},
+ {n:'SCAR',cat:'ar',off:[-1,0,-1,-2,0,0],fire:0},
+ {n:'FAMAS',cat:'ar',off:[1,1,0,-1,0,0],fire:0},
+ {n:'XM8',cat:'ar',off:[0,0,-1,-1,0,0],fire:0},
+ {n:'AN94',cat:'ar',off:[1,0,-1,-2,0,0],fire:0},
+ {n:'Groza',cat:'ar',off:[2,2,0,-1,0,0],fire:-1},
+ {n:'AUG',cat:'ar',off:[-1,0,-2,-2,0,0],fire:0},
+ {n:'Parafal',cat:'ar',off:[1,1,-1,-2,0,0],fire:0},
+ {n:'M14',cat:'ar',off:[-2,-1,-3,-3,0,0],fire:1},
+ {n:'G36',cat:'ar',off:[0,1,-1,-1,0,0],fire:0},
+ {n:'PLASMA',cat:'ar',off:[1,2,0,-1,0,0],fire:0},
+ {n:'Kingfisher',cat:'ar',off:[0,0,-2,-2,0,0],fire:0},
+ /* SMG */
+ {n:'MP40',cat:'smg',off:[4,4,1,0,0,0],fire:-2},
+ {n:'MP5',cat:'smg',off:[2,3,0,0,0,0],fire:-1},
+ {n:'UMP',cat:'smg',off:[3,3,0,0,0,0],fire:-1},
+ {n:'P90',cat:'smg',off:[3,2,0,0,0,0],fire:0},
+ {n:'Vector',cat:'smg',off:[4,4,1,0,0,0],fire:-2},
+ {n:'Thompson',cat:'smg',off:[3,3,0,0,0,0],fire:-1},
+ {n:'MAC10',cat:'smg',off:[5,4,1,0,0,0],fire:-2},
+ {n:'CG15',cat:'smg',off:[2,2,-1,-1,0,0],fire:0},
+ {n:'Bizon',cat:'smg',off:[2,3,0,0,0,0],fire:0},
+ /* LMG */
+ {n:'M60',cat:'lmg',off:[-2,-1,-2,-2,0,0],fire:1},
+ {n:'M249',cat:'lmg',off:[-2,-2,-2,-3,0,0],fire:1},
+ {n:'Kord',cat:'lmg',off:[-3,-2,-3,-3,0,0],fire:2},
+ /* Special */
+ {n:'Charge Buster',cat:'special',off:[2,2,0,0,0,0],fire:-1},
+ {n:'Treatment Gun',cat:'special',off:[0,2,0,0,0,0],fire:1},
+ {n:'MGL140',cat:'special',off:[2,1,0,-1,0,0],fire:0},
+ {n:'M79',cat:'special',off:[2,1,-1,-1,0,0],fire:0}
+];
+
+
+var labels=['General','Red Dot','2x Scope','4x Scope','Sniper Scope','Free Look'];
+
+/* new one-page dropdown strings (Bangla default + English only) */
+var EXTRA={
+ bn:{
+  darkMode:'ডার্ক মোড', lightMode:'লাইট মোড',
+  heroSub:'প্রসেসর বাছো, লাল বাটনে চাপ দাও — <b>HIGH + LOW সেন্সি</b> পেয়ে যাবে।',
+  f1:'1. প্রসেসর বাছো', f2:'2. RAM / ROM বাছো', f3:'3. গান বাছো', f4:'4. ড্র্যাগ স্টাইল',
+  f1note:'ড্রপডাউনে চাপ দিয়ে নাম বা শুধু নম্বর লিখে খুঁজো — যেমন G99, 680 বা 7s Gen 4। প্রসেসর বাছলেই RAM অটোমেটিক বসে যাবে।',
+  f3note:'সব গানের আলাদা SPECIAL সেন্সি — যে গান বাছবে, ফাইনাল সেন্সি ওই গান অনুযায়ী বদলে যাবে।',
+  f4note:'ধীরে টানলে সেন্সি বেশি, জোরে টানলে কম।',
+  accentLabel:'থিমের রঙ', boxTag1:'এই বক্সটা কিসের জন্য?', boxTag2:'হেডশট টিপস — কিসের জন্য?', boxTag3:'HIGH + LOW — কিসের জন্য?', tipsTitle:'ড্র্যাগ ঠিকমতো লাগাতে', tipsText:'বুক থেকে <b>ছোট ড্র্যাগ</b> মাথায় টানো। ওপরে গেলে −3, না উঠলে +3।', hlTitle:'দুই সেটই সবসময় ON', hlText:'<b>HIGH</b> = ওয়ান-ট্যাপ হেড। <b>LOW</b> = স্প্রে কন্ট্রোল (−8)।', aiBtnLabel:'AI এজেন্ট', aiTitle:'সেন্সি AI', aiTitle1:'সেন্সি', aiBack:'ব্যাক', aiDetails:'ডিটেইলস', aiNotFoundShort:'পাওয়া যায়নি',
+  aiPh:'ফোনের নাম লিখুন…',
+  sheetTitles:['প্রসেসর বাছো','RAM / ROM বাছো','গান বাছো','ড্র্যাগ স্টাইল বাছো'],
+  sheetNow:'এখন সিলেক্ট করা: ', sheetClose:'বন্ধ করো',
+  calcBtn:'সেন্সি দেখুন', calcBtnShort:'সেন্সি দেখুন',
+  summary:function(g,f){return 'PRO TUNED বেস General <b>'+g+'</b> · বেস Fire Button <b>'+f+'%</b> — উপরের ড্রপডাউনে যেকোনো অপশন বদলালেই এই সেন্সি লাইভ বদলে যাবে।';}
+ },
+ en:{
+  darkMode:'Dark mode', lightMode:'Light mode',
+  heroSub:'Pick your processor, tap the red button — get your <b>HIGH + LOW sensi</b>.',
+  f1:'1. Processor', f2:'2. Device RAM / ROM', f3:'3. Gun', f4:'4. Drag style',
+  f1note:'Tap the dropdown and search by name or just the number — like G99, 680 or 7s Gen 4. RAM is set automatically for your processor.',
+  f3note:'Every gun has its own SPECIAL sensi — the final sensi changes for the gun you pick.',
+  f4note:'Slow drag needs higher sensi, fast drag needs lower.',
+  accentLabel:'Theme colour', boxTag1:'What is this box for?', boxTag2:'Headshot tips — what for?', boxTag3:'HIGH + LOW — what for?', tipsTitle:'Landing the drag right', tipsText:'<b>Short-drag</b> from the chest to the head. Over the head: −3. Not reaching: +3.', hlTitle:'Both sets always ON', hlText:'<b>HIGH</b> = one-tap heads. <b>LOW</b> = spray control (−8).', aiBtnLabel:'AI Agent', aiTitle:'Sensi AI', aiTitle1:'Sensi', aiBack:'Back', aiDetails:'Details', aiNotFoundShort:'Not found',
+  aiPh:'Type phone name…',
+  sheetTitles:['Pick your processor','Pick RAM / ROM','Pick your gun','Pick drag style'],
+  sheetNow:'Now selected: ', sheetClose:'Close',
+  calcBtn:'Calculate Sensitivity', calcBtnShort:'Calculate',
+  summary:function(g,f){return 'PRO TUNED base General <b>'+g+'</b> · base Fire Button <b>'+f+'%</b> — change any dropdown above and this sensi updates live.';}
+ }
+};
+
+var tierColors=['var(--t0)','var(--t1)','var(--t2)'];
+var state={lang:'bn',theme:'dark',accent:'green',ram:5,ramManual:false,gun:0,drag:1,q:'',tier:'ALL',cur:null,manual:0,shown:false};
+var $=function(id){return document.getElementById(id);};
+function t(){var o={},k;for(k in I18N[state.lang])o[k]=I18N[state.lang][k];for(k in EXTRA[state.lang])o[k]=EXTRA[state.lang][k];return o;}
+function clamp(v){return Math.max(0,Math.min(200,v));}
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'');}
+function signed(v){return v>0?'+'+v:String(v).replace('-','−');}
+function gunName(g){return g.n==='__ALL__'?t().allGuns:g.n;}
+function specialSetFor(cur){return SPECIAL_SETS[cur[0]]||[180,172,158,145,90,130,45];}
+function classNameFor(cur){
+  if(cur[1]===2&&specialSetFor(cur)[0]<=176)return t().flagship;
+  return t().tiers[cur[1]];
+}
+function ramTier(){return RAM_BY_TIER[state.cur[1]];}
+function ramOptions(){
+  return ramTier().variants.map(function(v){
+    return {label:v[0]+'GB / '+v[1],ram:v[0],rom:v[1],value:v[2]};
+  });
+}
+function computeVals(variantOffset){
+  var set=specialSetFor(state.cur),g=GUNS[state.gun].off;
+  var x=ramOptions()[state.ram].value+DRAG_VALUES[state.drag]+variantOffset;
+  return set.slice(0,6).map(function(v,i){return clamp(v+x+g[i]+state.manual);});
+}
+function fireValue(variantFire){
+  return Math.max(35,Math.min(60,specialSetFor(state.cur)[6]+GUNS[state.gun].fire+variantFire));
+}
+
+/* ---------- each field opens its OWN full-screen box ----------
+   Tapping Processor opens only the processor box covering the whole
+   screen (RAM / gun / drag stay hidden behind it, page scroll locked,
+   scrolling happens inside the box only). Same for RAM, gun and drag. */
+var DDS=[['ddProc','procBtn','procPanel'],['ddRam','ramBtn','ramPanel'],['ddGun','gunBtn','gunPanel'],['ddDrag','dragBtn','dragPanel']];
+function syncSheetLock(){
+  var anyOpen=DDS.some(function(d){return !$(d[2]).hidden;});
+  document.body.classList.toggle('sheet-open',anyOpen);
+}
+function closeDDs(except){
+  /* closing the processor box also drops search focus, so the
+     on-screen keyboard closes with it instead of staying up */
+  if(except!=='ddProc'&&document.activeElement===$('procSearch'))$('procSearch').blur();
+  DDS.forEach(function(d){
+    if(d[0]===except)return;
+    $(d[0]).classList.remove('open');$(d[2]).hidden=true;$(d[1]).setAttribute('aria-expanded','false');
+  });
+  syncSheetLock();
+}
+/* sticky header inside every box: which box this is + what is selected + close */
+DDS.forEach(function(d,i){
+  var panel=$(d[2]);
+  document.body.appendChild(panel);
+  panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+  var head=document.createElement('div');
+  head.className='sheet-head';
+  head.innerHTML='<div class="sheet-top"><div class="sheet-titles">'
+    +'<h2 class="sheet-title"><span class="sheet-num">'+(i+1)+'.</span> <span class="sheet-name"></span></h2>'
+    +'<p class="sheet-sub"></p></div>'
+    +'<button type="button" class="sheet-close" aria-label="Close">\u00d7</button></div>';
+  panel.insertBefore(head,panel.firstChild);
+  if(d[0]==='ddProc'){
+    /* search + level filter stay fixed in the header while the list scrolls */
+    head.appendChild(panel.querySelector('.ddsearch'));
+    head.appendChild($('tierFilter'));
+  }
+  head.querySelector('.sheet-close').addEventListener('click',function(e){
+    e.stopPropagation();closeDDs(null);try{$(d[1]).focus({preventScroll:true});}catch(err){}
+  });
+});
+function syncSheetHeads(){
+  DDS.forEach(function(d,i){
+    var panel=$(d[2]);
+    panel.querySelector('.sheet-name').textContent=t().sheetTitles[i];
+    panel.setAttribute('aria-label',t().sheetTitles[i]);
+    panel.querySelector('.sheet-close').setAttribute('aria-label',t().sheetClose);
+    var val=$(d[1]).querySelector('.ddval');
+    var main=val&&val.childNodes[0]?val.childNodes[0].textContent:'';
+    panel.querySelector('.sheet-sub').textContent=t().sheetNow+main;
+  });
+}
+DDS.forEach(function(d){
+  $(d[1]).addEventListener('click',function(e){
+    e.stopPropagation();
+    var willOpen=$(d[2]).hidden;
+    closeDDs(d[0]);
+    if(willOpen){$(d[2]).hidden=false;
+      if(d[0]==='ddProc'){renderTierFilter();renderProcList();}
+      else if(d[0]==='ddRam')renderRam();
+      else if(d[0]==='ddGun')renderGun();
+      else renderDrag();
+      $(d[2]).hidden=true;}
+    $(d[2]).hidden=!willOpen;
+    $(d[0]).classList.toggle('open',willOpen);
+    $(d[1]).setAttribute('aria-expanded',String(willOpen));
+    syncSheetLock();
+    if(willOpen){
+      syncSheetHeads();
+      var panel=$(d[2]);
+      /* always open at the very top: auto-scrolling to the selected
+         option left items half-hidden under the sticky header (glitch).
+         The header already names what is currently selected. */
+      panel.scrollTop=0;
+    }
+    /* no auto-focus here: tapping the field only opens its box.
+       The keyboard opens only when the user taps the search field itself. */
+    if(!willOpen&&d[0]==='ddProc'&&document.activeElement===$('procSearch'))$('procSearch').blur();
+  });
+  $(d[2]).addEventListener('click',function(e){
+    e.stopPropagation();
+    if(e.target===$(d[2]))closeDDs(null);
+  });
+});
+document.addEventListener('click',function(){closeDDs(null);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDDs(null);closeMenu();}});
+
+/* ---------- 1. processor dropdown (searchable, all processors) ---------- */
+function renderTierFilter(){
+  var html='<button type="button" data-tier="ALL" style="--tc:#c7d2e6" class="'+(state.tier==='ALL'?'on':'')+'">'+t().allLevels+'</button>';
+  for(var i=0;i<3;i++){
+    html+='<button type="button" data-tier="'+i+'" style="--tc:'+tierColors[i]+'" class="'+(state.tier===String(i)?'on':'')+'">● '+t().tiers[i]+'</button>';
+  }
+  $('tierFilter').innerHTML=html;
+}
+function renderProcList(){
+  var q=norm(state.q);
+  var found=phones.filter(function(p){
+    if(state.tier!=='ALL'&&p[1]!==Number(state.tier))return false;
+    return !q||norm(p[0]).indexOf(q)>-1;
+  });
+  $('resultLine').innerHTML=t().showing(found.length);
+  if(!found.length){
+    $('procList').innerHTML='<div class="empty"><b>'+t().notFound+'</b>'+t().notFoundNote+'</div>';
+    return;
+  }
+  $('procList').innerHTML=found.map(function(p){
+    var sel=state.cur&&p[0]===state.cur[0];
+    var general=SPECIAL_SETS[p[0]][0];
+    return '<button type="button" class="opt'+(sel?' on':'')+'" data-name="'+p[0]+'" role="option" aria-selected="'+!!sel+'">'
+      +'<span class="odot" style="--tc:'+tierColors[p[1]]+'"></span>'
+      +'<span class="omain">'+p[0]+'<small>'+(p[1]===2&&general<=176?t().flagship:t().tiers[p[1]])+'</small></span>'
+      +'<span class="opill">G'+general+'</span>'+(sel?'<span class="ocheck">✓</span>':'')+'</button>';
+  }).join('');
+}
+function renderProcBtn(){
+  $('procVal').innerHTML=state.cur[0]+'<small>'+classNameFor(state.cur)+' · '+t().baseGeneral+' '+specialSetFor(state.cur)[0]+'</small>';
+}
+
+/* ---------- 2. RAM / ROM dropdown (all variants) ---------- */
+function renderRam(){
+  var auto=ramTier().auto,cur=ramOptions()[state.ram];
+  $('ramVal').innerHTML=cur.label+'<small>'+t().ramOffset(cur.value)+(state.ramManual?' · '+t().ramManual:' · '+t().ramAuto)+'</small>';
+  if($('ramPanel').hidden){$('ramNote').innerHTML=t().ramNote(state.cur[0],ramOptions()[auto].label);return;}
+  $('ramList').innerHTML=ramOptions().map(function(o,i){
+    return '<button type="button" class="opt'+(state.ram===i?' on':'')+'" data-ram="'+i+'" role="option" aria-selected="'+(state.ram===i)+'">'
+      +'<span class="omain">'+o.label+'<small>'+t().ramOffset(o.value)+(i===auto?t().ramAutoTag:'')+'</small></span>'
+      +(state.ram===i?'<span class="ocheck">✓</span>':'')+'</button>';
+  }).join('');
+  $('ramNote').innerHTML=t().ramNote(state.cur[0],ramOptions()[auto].label);
+}
+
+/* ---------- 3. gun dropdown (all guns, grouped) ---------- */
+function gunDeltaText(g){
+  var parts=[];
+  g.off.forEach(function(v,i){if(v!==0)parts.push(labels[i]+' '+signed(v));});
+  return parts.length?parts.slice(0,2).join(' · '):'±0';
+}
+function renderGun(){
+  var g=GUNS[state.gun];
+  $('gunVal').innerHTML=gunName(g)+'<small>'+(g.cat==='all'?t().allGunsCat:t().gunCats[g.cat])+' · '+gunDeltaText(g)+'</small>';
+  if($('gunPanel').hidden)return;
+  var cats=['all','shotgun','pistol','marksman','sniper','ar','smg','lmg','special'];
+  var html='';
+  cats.forEach(function(c){
+    var items=GUNS.map(function(gg,i){return {g:gg,i:i};}).filter(function(x){return x.g.cat===c;});
+    if(!items.length)return;
+    var count=c==='all'?GUNS.length-1:items.length;
+    html+='<div class="grouphead">'+t().gunCats[c]+' · '+count+'</div>';
+    html+=items.map(function(x){
+      return '<button type="button" class="opt'+(state.gun===x.i?' on':'')+'" data-gun="'+x.i+'" role="option" aria-selected="'+(state.gun===x.i)+'">'
+        +'<span class="odot" style="--tc:'+CAT_COLORS[x.g.cat]+'"></span>'
+        +'<span class="omain">'+gunName(x.g)+'<small>'+(x.g.cat==='all'?t().allGunsCat:t().gunCats[x.g.cat])+'</small></span>'
+        +'<span class="opill">'+gunDeltaText(x.g)+'</span>'+(state.gun===x.i?'<span class="ocheck">✓</span>':'')+'</button>';
+    }).join('');
+  });
+  $('gunList').innerHTML=html;
+}
+var prevGunShown=null;
+function renderGunDetail(){
+  var g=GUNS[state.gun];
+  var el=$('gunDetail');
+  el.style.setProperty('--gc',CAT_COLORS[g.cat]);
+  var pop=prevGunShown!==state.gun;
+  prevGunShown=state.gun;
+  el.innerHTML='<p class="gb-label">'+t().gunBigLabel+'</p>'
+    +'<div class="gb-name'+(pop?' pop':'')+'">'+gunName(g)+'</div>';
+}
+/* ---------- 4. drag dropdown ---------- */
+function renderDrag(){
+  var d=t().drags[state.drag];
+  $('dragVal').innerHTML=d[0]+'<small>'+d[1]+'</small>';
+  if($('dragPanel').hidden)return;
+  $('dragList').innerHTML=t().drags.map(function(dd,i){
+    return '<button type="button" class="opt'+(state.drag===i?' on':'')+'" data-drag="'+i+'" role="option" aria-selected="'+(state.drag===i)+'">'
+      +'<span class="omain">'+dd[0]+'<small>'+dd[1]+'</small></span>'
+      +(state.drag===i?'<span class="ocheck">✓</span>':'')+'</button>';
+  }).join('');
+}
+
+/* ---------- result: ON summary + HIGH/LOW both shown ---------- */
+function setRows(vals,fire){
+  var rows=vals.map(function(v,i){
+    var pct=Math.round(v/200*100);
+    return '<div class="srow"><div class="sl">'+labels[i]+'<small>'+t().sublabels[i]+'</small></div>'
+      +'<div class="strack" style="--pos:'+pct+'%"><div class="sfill" style="width:'+pct+'%"></div></div>'
+      +'<div class="sval">'+v+'</div></div>';
+  }).join('');
+  rows+='<div class="srow"><div class="sl">'+t().fireLabel+'<small>'+t().fireSub+'</small></div>'
+    +'<div class="strack" style="--pos:'+fire+'%"><div class="sfill" style="width:'+fire+'%"></div></div>'
+    +'<div class="sval">'+fire+'%</div></div>';
+  return rows;
+}
+var prevSelValues=null;
+function renderDetail(){
+  var cur=state.cur;if(!cur)return;
+  var set=specialSetFor(cur);
+  var aimLabel=state.manual===0?t().aimNone:signed(state.manual);
+  $('detail').style.setProperty('--tc',tierColors[cur[1]]);
+  $('dTier').textContent='● PRO TUNED SET • '+classNameFor(cur);
+  $('dName').textContent=cur[0];
+  $('dSummary').innerHTML=t().summary(set[0],set[6]);
+  var eqHtml=t().equation(cur[0],ramOptions()[state.ram].label,gunName(GUNS[state.gun]),t().drags[state.drag][0],aimLabel);
+  var eqEl=$('equationLine');
+  eqEl.innerHTML=eqHtml;
+  eqEl.classList.remove('flash');void eqEl.offsetWidth;eqEl.classList.add('flash');
+  var selPairs=[
+    [t().selProc,cur[0]],[t().selLevel,classNameFor(cur)],
+    [t().selRam,ramOptions()[state.ram].label],[t().selGun,gunName(GUNS[state.gun])],
+    [t().selDrag,t().drags[state.drag][0]],[t().selSets,t().selSetsVal],
+    [t().selAim,aimLabel]];
+  var selValues=selPairs.map(function(pr){return pr[0]+'='+pr[1];});
+  $('selectedGrid').innerHTML=selPairs.map(function(pr,i){
+    var changed=!prevSelValues||prevSelValues[i]!==selValues[i];
+    return '<div class="sel-item'+(changed?' changed':'')+'" style="--d:'+(i*70)+'ms"><span>'+pr[0]
+      +'</span><b><i class="on-dot"></i>'+pr[1]+'</b></div>';
+  }).join('');
+  prevSelValues=selValues;
+  renderGunDetail();
+  $('highBox').innerHTML=setRows(computeVals(0),fireValue(0));
+  $('lowBox').innerHTML=setRows(computeVals(-8),fireValue(1));
+  $('copyHigh').textContent=t().copyHigh;
+  $('copyLow').textContent=t().copyLow;
+  var ol=$('offsetLine');
+  if(state.manual){
+    ol.className='offsetline show';
+    ol.innerHTML=t().offsetDone+' <b>'+signed(state.manual)+'</b>'
+      +' <button type="button" id="offsetReset">'+t().offsetReset+'</button>';
+    $('offsetReset').addEventListener('click',function(){
+      state.manual=0;renderAll();
+    });
+  }else{ol.className='offsetline';ol.innerHTML='';}
+}
+function renderAll(){
+  renderProcBtn();
+  if(!$('procPanel').hidden){renderTierFilter();renderProcList();}
+  renderRam();renderGun();renderDrag();
+  syncSheetHeads();
+  if(state.shown)renderDetail();
+}
+function selectProcessor(name){
+  var found=phones.filter(function(p){return p[0]===name;})[0];
+  if(!found)return;
+  var tierChanged=!state.cur||state.cur[1]!==found[1];
+  state.cur=found;state.manual=0;
+  if(tierChanged){state.ram=ramTier().auto;state.ramManual=false;}
+  closeDDs(null);renderAll();
+}
+function showResult(){
+  state.shown=true;renderDetail();
+  $('detail').hidden=false;
+  requestAnimationFrame(function(){$('detail').scrollIntoView({behavior:'auto',block:'start'});});
+}
+
+
+/* ---------- language / theme ---------- */
+function applyLang(){
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var v=t()[el.getAttribute('data-i18n')];
+    if(typeof v==='string')el.textContent=v;
+  });
+  $('f1label').textContent=t().f1;$('f2label').textContent=t().f2;$('f3label').textContent=t().f3;
+  $('f4label').textContent=t().f4;
+  $('procSearch').placeholder=t().searchPh;
+  $('langBn').classList.toggle('on',state.lang==='bn');
+  $('langEn').classList.toggle('on',state.lang==='en');
+  $('themeDark').classList.toggle('on',state.theme==='dark');
+  $('themeLight').classList.toggle('on',state.theme==='light');
+  $('menuBtn').setAttribute('aria-label',t().settings);
+  $('aiInput').placeholder=t().aiPh;
+  if(typeof renderAiResults==='function')renderAiResults();
+  renderAll();
+}
+function closeMenu(){
+  $('settingsMenu').hidden=true;
+  $('menuBackdrop').hidden=true;
+  document.body.classList.remove('menu-open');
+  $('menuBtn').setAttribute('aria-expanded','false');
+}
+/* three-dot menu is wired by the boot script in <head> (inline onclick),
+   so it works even before/without this main script. */
+function applyAccent(accent){
+  state.accent=accent;
+  document.documentElement.setAttribute('data-accent',accent);
+  document.querySelectorAll('.swatch').forEach(function(x){
+    x.classList.toggle('on',x.getAttribute('data-accent')===accent);
+  });
+}
+function applyTheme(theme){
+  state.theme=theme;
+  document.documentElement.setAttribute('data-theme',theme);
+  /* default theme colour per mode: dark = green, light = red (changeable after) */
+  applyAccent(theme==='light'?'red':'green');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',theme==='light'?'#f1eef8':'#0c0616');
+  $('themeDark').classList.toggle('on',theme==='dark');
+  $('themeLight').classList.toggle('on',theme==='light');
+}
+$('themeDark').addEventListener('click',function(){applyTheme('dark');});
+$('themeLight').addEventListener('click',function(){applyTheme('light');});
+$('langBn').addEventListener('click',function(){state.lang='bn';applyLang();});
+$('langEn').addEventListener('click',function(){state.lang='en';applyLang();});
+
+/* ---------- toast + copy ---------- */
+var toastTimer=null;
+function toast(msg){
+  var el=$('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){el.classList.remove('show');},2600);
+}
+function copySensi(variant){
+  var isHigh=variant==='HIGH';
+  var vals=computeVals(isHigh?0:-8),fire=fireValue(isHigh?0:1);
+  var text=t().copyHead(variant,state.cur[0])
+    +'\n'+t().selLevel+': '+classNameFor(state.cur)+' | RAM/ROM: '+ramOptions()[state.ram].label
+    +' | '+t().selGun+': '+gunName(GUNS[state.gun])
+    +' | '+t().selDrag+': '+t().drags[state.drag][0]
+    +'\n'+labels.map(function(l,i){return l+': '+vals[i];}).join('\n')
+    +'\nFire Button: '+fire+'%';
+  function done(){toast(t().copied);}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){toast(t().copyFail);}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
+/* ---------- events ---------- */
+$('procSearch').addEventListener('input',function(e){
+  state.q=e.target.value.trim();
+  $('clearBtn').classList.toggle('show',!!state.q);
+  renderProcList();
+});
+$('clearBtn').addEventListener('click',function(){
+  $('procSearch').value='';state.q='';
+  $('clearBtn').classList.remove('show');
+  renderProcList();try{$('procSearch').focus({preventScroll:true});}catch(err){}
+});
+$('tierFilter').addEventListener('click',function(e){
+  var b=e.target.closest('[data-tier]');if(!b)return;
+  state.tier=b.getAttribute('data-tier');
+  renderTierFilter();renderProcList();
+});
+$('procList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-name]');if(!b)return;
+  selectProcessor(b.getAttribute('data-name'));
+});
+$('ramList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-ram]');if(!b)return;
+  state.ram=Number(b.getAttribute('data-ram'));state.ramManual=true;
+  closeDDs(null);renderAll();
+});
+$('gunList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-gun]');if(!b)return;
+  state.gun=Number(b.getAttribute('data-gun'));
+  closeDDs(null);renderAll();
+});
+$('dragList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-drag]');if(!b)return;
+  state.drag=Number(b.getAttribute('data-drag'));
+  closeDDs(null);renderAll();
+});
+$('calcBtn').addEventListener('click',showResult);
+$('down').addEventListener('click',function(){
+  state.manual=Math.max(-30,state.manual-3);renderAll();toast(t().aimDownToast);
+});
+$('up').addEventListener('click',function(){
+  state.manual=Math.min(30,state.manual+3);renderAll();toast(t().aimUpToast);
+});
+$('copyHigh').addEventListener('click',function(){copySensi('HIGH');});
+$('copyLow').addEventListener('click',function(){copySensi('LOW');});
+
+
+/* ---------- animated counters: 0 -> total on entry ---------- */
+function animateCount(el,target,delay){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.textContent=target;return;}
+  var start=null,dur=1900;
+  function step(ts){
+    if(!start)start=ts;
+    var p=Math.min(1,(ts-start)/dur);
+    var eased=1-Math.pow(1-p,4);
+    el.textContent=Math.round(target*eased);
+    if(p<1)requestAnimationFrame(step);
+    else{el.textContent=target;el.classList.remove('counting');}
+  }
+  el.textContent='0';
+  setTimeout(function(){
+    el.classList.add('counting');
+    requestAnimationFrame(step);
+  },delay||0);
+}
+
+/* ---------- accent colour themes (manual choice overrides the mode default) ---------- */
+document.querySelectorAll('.swatch').forEach(function(b){
+  b.addEventListener('click',function(){applyAccent(b.getAttribute('data-accent'));});
+});
+
+/* ---------- personal AI agent (upgraded: 900+ phones, fuzzy Bangla/English) ---------- */
+var PHONE_GROUPS=[["Snapdragon 8 Elite Gen 5","Xiaomi 17 Pro Max;Xiaomi 17 Pro;Xiaomi 17;OnePlus 15;iQOO 15;Honor Magic8 Pro;Realme GT8 Pro"],["Snapdragon 8 Elite","Samsung Galaxy S25 Ultra;Samsung Galaxy S25+;Samsung Galaxy S25;Samsung Galaxy S25 Edge;Xiaomi 15 Ultra;Xiaomi 15 Pro;Xiaomi 15;OnePlus 13;OnePlus 13s;iQOO 13;Realme GT7 Pro;Honor Magic7 Pro;Asus ROG Phone 9 Pro;Asus ROG Phone 9;Oppo Find N5;RedMagic 10 Pro"],["Snapdragon 8 Gen 3","Samsung Galaxy S24 Ultra;Xiaomi 14 Ultra;Xiaomi 14 Pro;Xiaomi 14;OnePlus 12;iQOO 12;iQOO Neo10;Honor Magic6 Pro;Honor Magic6;Honor 400 Pro;Asus ROG Phone 8 Pro;Asus ROG Phone 8;Asus Zenfone 11 Ultra;Poco F6 Pro;Poco F7 Pro;Redmi K70 Pro;Sony Xperia 1 VI;Oppo Find X7 Ultra;Vivo X Fold3 Pro;Samsung Galaxy Z Fold6;Samsung Galaxy Z Flip6"],["Snapdragon 8s Gen 4","Poco F7;Nothing Phone 3"],["Snapdragon 8s Gen 3","Poco F6;Realme GT6;Honor 200 Pro;Redmi Turbo 3;Motorola Razr 50 Ultra;iQOO Neo10R"],["Snapdragon 8 Gen 2","Samsung Galaxy S23 Ultra;Samsung Galaxy S23+;Samsung Galaxy S23;Xiaomi 13 Ultra;Xiaomi 13 Pro;Xiaomi 13;OnePlus 11;OnePlus 12R;iQOO 11;iQOO Neo9;Honor Magic5 Pro;Honor Magic5;Asus ROG Phone 7 Ultimate;Asus ROG Phone 7;Asus Zenfone 10;Redmi K70;Realme GT5;Sony Xperia 1 V;Sony Xperia 5 V;Samsung Galaxy Z Fold5;Samsung Galaxy Z Flip5;Oppo Find N3;OnePlus Open"],["Snapdragon 8+ Gen 1","Xiaomi 12T Pro;OnePlus 10T;OnePlus 11R;iQOO Neo7 Pro;Poco F5 Pro;Realme GT Neo5;Asus ROG Phone 6;Nothing Phone 2;Samsung Galaxy Z Fold4;Samsung Galaxy Z Flip4;Huawei Mate50 Pro;Huawei P60 Pro;Redmi K60"],["Snapdragon 8 Gen 1","Xiaomi 12 Pro;Xiaomi 12;OnePlus 10 Pro;iQOO 9 Pro;Realme GT2 Pro;Sony Xperia 1 IV;Asus Zenfone 8;Motorola Edge 30 Pro;Poco F4 GT;Honor Magic4 Pro"],["Snapdragon 888+","iQOO 9;Asus ROG Phone 5s;Xiaomi Mix 4"],["Snapdragon 888","Xiaomi Mi 11 Ultra;Xiaomi Mi 11;OnePlus 9 Pro;OnePlus 9;Realme GT;Realme GT2;Asus ROG Phone 5;Sony Xperia 1 III;Samsung Galaxy Z Fold3;Samsung Galaxy Z Flip3;Huawei P50 Pro;Redmi K40 Pro;Motorola Edge 30 Fusion"],["Snapdragon 870","Poco F3;Poco F4;iQOO Neo6;OnePlus 9R;Xiaomi 12X;Redmi K40;Motorola Edge 20 Pro"],["Snapdragon 865","Xiaomi Mi 10;OnePlus 8 Pro;OnePlus 8;OnePlus 8T;Poco F2 Pro;Samsung Galaxy S20 FE 5G;Asus ROG Phone 3;Sony Xperia 1 II;LG V60;Xiaomi Mi 10T Pro;Xiaomi Mi 10T"],["Snapdragon 860","Poco X3 Pro"],["Snapdragon 855+","OnePlus 7T Pro;OnePlus 7T;Asus ROG Phone 2"],["Snapdragon 855","Xiaomi Mi 9;OnePlus 7 Pro;OnePlus 7;Samsung Galaxy S10 Lite;Google Pixel 4 XL;Google Pixel 4;LG G8"],["Snapdragon 845","Poco F1;Xiaomi Mi 8;OnePlus 6T;OnePlus 6;Google Pixel 3 XL;Google Pixel 3"],["Snapdragon 835","Google Pixel 2 XL;Google Pixel 2;OnePlus 5T;OnePlus 5"],["Snapdragon 7s Gen 4","Redmi Note 15 Pro+"],["Snapdragon 7+ Gen 3","OnePlus Nord4;Realme GT6T"],["Snapdragon 7s Gen 3","Redmi Note 14 Pro+;Realme P3 Pro;Vivo T4;iQOO Z10;Nothing Phone 3a Pro;Nothing Phone 3a;Motorola Edge 50 Fusion;Realme 14 Pro+"],["Snapdragon 7 Gen 3","Vivo V50;Vivo V40;Vivo V30;Honor 200;Honor 400;OnePlus Nord CE4;Oppo K12;Motorola Edge 50 Pro"],["Snapdragon 7+ Gen 2","Poco F5;Realme GT Neo5 SE"],["Snapdragon 7s Gen 2","Redmi Note 13 Pro 5G;Poco X6;Realme 12 Pro+;Realme 13 Pro+;Realme 13 Pro;HMD Skyline"],["Snapdragon 782G","OnePlus Nord CE3;iQOO Z7"],["Snapdragon 778G+","Motorola Edge 30;Honor 70;Nothing Phone 1"],["Snapdragon 778G","Samsung Galaxy A52s;Poco X5 Pro;Realme GT Master;Xiaomi 11 Lite 5G NE;Xiaomi 12 Lite;Vivo V29;Huawei Nova11;Huawei Nova10;Huawei Nova9;iQOO Z6 Pro;iQOO Z5;Motorola Edge 20"],["Snapdragon 780G","Xiaomi Mi 11 Lite 5G"],["Snapdragon 768G","iQOO Z3;Redmi K30 5G Racing"],["Snapdragon 765G","Google Pixel 5;Google Pixel 4a 5G;OnePlus Nord;Nokia 8.3;Vivo X50 Pro;LG Velvet;LG Wing"],["Snapdragon 750G","Samsung Galaxy A52 5G;Samsung Galaxy A42 5G;Samsung Galaxy M42 5G;Samsung Galaxy M23;Samsung Galaxy F23;Xiaomi Mi 10T Lite;OnePlus Nord CE;Motorola Moto G 5G"],["Snapdragon 732G","Redmi Note 10 Pro;Redmi Note 10 Pro Max;Redmi Note 12 Pro 4G;Poco X3"],["Snapdragon 730G","Samsung Galaxy M51;Realme X2;Google Pixel 4a"],["Snapdragon 730","Samsung Galaxy A71;Xiaomi Mi 9T;Redmi K20;Realme X"],["Snapdragon 720G","Samsung Galaxy A72;Redmi Note 9 Pro;Redmi Note 9 Pro Max;Redmi Note 9S;Realme 8 Pro;Realme 7 Pro;Realme 6 Pro;Vivo V20;Vivo Z1x;Poco M2 Pro"],["Snapdragon 712","Realme 5 Pro;Vivo V19;Xiaomi Mi 9 SE"],["Snapdragon 710","Realme 3 Pro;Nokia 8.1"],["Snapdragon 7 Gen 1","Samsung Galaxy M55;Samsung Galaxy F55;Honor 90"],["Snapdragon 6 Gen 4","Realme P3;Oppo K13;Realme 14;Honor X9d"],["Snapdragon 6 Gen 3","Samsung Galaxy A36;Oppo F29"],["Snapdragon 6 Gen 1","Honor X9c;Honor X9b;Realme 12 Pro;Vivo V30e;Vivo T3;Vivo T3x;iQOO Z9x;Sony Xperia 10 VI;Oppo Reno13 F"],["Snapdragon 6s Gen 3","Motorola Moto G85;Motorola Moto G45;Redmi 15 5G"],["Snapdragon 695","Poco X5;Poco X4 Pro;Realme 9 Pro;Vivo T1;Vivo Y300 Plus;OnePlus Nord CE4 Lite;OnePlus Nord CE3 Lite;Honor X9a;Nokia G60;Nokia X30;Nokia XR21;Motorola Moto G84;Motorola Moto G82;Motorola Moto G71;Motorola Moto G62;Motorola Moto G34;Sony Xperia 10 V;Oppo F23;Redmi Note 11 Pro 5G"],["Snapdragon 690","OnePlus Nord N10"],["Snapdragon 685","Redmi Note 13;Redmi Note 12;Redmi 15;Realme C67;Vivo Y29;Oppo Reno12 F;Honor X7b"],["Snapdragon 680","Redmi Note 11;Redmi 10C;Realme 9;Realme 9i;Samsung Galaxy A23;Oppo A78;Oppo A76;Oppo A60;Oppo A36;Oppo K10;Vivo T1x;Motorola Moto G52;Motorola Moto G32;Honor X8b;Oppo A77s;Samsung Galaxy A05s"],["Snapdragon 678","Redmi Note 10"],["Snapdragon 675","Samsung Galaxy A70;Vivo V17;Redmi Note 7 Pro"],["Snapdragon 670","Google Pixel 3a XL;Google Pixel 3a"],["Snapdragon 665","Redmi Note 8;Redmi Note 8T;Realme 5;Realme 5i;Xiaomi Mi A3;Oppo A72;Oppo A52;Nokia 5.3;Motorola Moto G8"],["Snapdragon 662","Redmi Note 9;Redmi Note 9T;Realme 7i;Poco M3;Oppo A74;Nokia 5.4;Motorola Moto G9"],["Snapdragon 660","Redmi Note 7;Xiaomi Mi A2;Vivo V11;Nokia 7.2;Realme 2 Pro"],["Snapdragon 653","Samsung Galaxy C9 Pro"],["Snapdragon 650","Redmi Note 3"],["Snapdragon 636","Redmi Note 6 Pro;Redmi Note 5 Pro;Nokia 6.2;Asus Zenfone Max Pro M1"],["Snapdragon 632","Redmi 7;Motorola Moto G7 Power"],["Snapdragon 630","Nokia 6.1 Plus;Motorola Moto G6 Plus"],["Snapdragon 625","Redmi Note 5;Redmi Note 4;Xiaomi Mi A1;Motorola Moto G5S Plus"],["Snapdragon 617","Samsung Galaxy J7 2016"],["Snapdragon 615","Samsung Galaxy A7 2015"],["Snapdragon 4 Gen 2","Poco M6;Vivo Y39;Vivo Y100;HMD Fusion;Vivo Y200e"],["Snapdragon 4 Gen 1","Redmi Note 12 5G;Oppo A3x"],["Snapdragon 4s Gen 2","Redmi A4"],["Snapdragon 480+","Nokia G42;Motorola Moto G51"],["Snapdragon 480","Nokia X20;Nokia X10;Oppo A93 5G"],["Snapdragon 460","Oppo A53;Vivo Y20;Nokia 3.4;Motorola Moto G10"],["Snapdragon 450","Redmi 5;Samsung Galaxy A11;Samsung Galaxy M11;Samsung Galaxy A02s;Samsung Galaxy M02s;Samsung Galaxy F02s;Realme C1"],["Snapdragon 439","Redmi 8;Redmi 8A;Samsung Galaxy A01;Samsung Galaxy M01"],["Snapdragon 435","Xiaomi Redmi 4X;Motorola Moto G5"],["Snapdragon 430","Xiaomi Redmi 3S;Nokia 6"],["Snapdragon 429","Nokia 3.1 Plus"],["Snapdragon 427","Motorola Moto E5"],["Snapdragon 425","Xiaomi Redmi 4A;Samsung Galaxy J3 Prime"],["Snapdragon 412","Xiaomi Redmi Note 3"],["Snapdragon 410","Samsung Galaxy J5 2015;Xiaomi Redmi 2"],["MediaTek Dimensity 9500","Vivo X300 Pro;Vivo X300;Oppo Find X9 Pro;Oppo Find X9"],["MediaTek Dimensity 9400","Vivo X200 Pro;Vivo X200;Oppo Find X8 Pro;Oppo Find X8"],["MediaTek Dimensity 9400e","Realme GT7"],["MediaTek Dimensity 9300+","Vivo X200 FE;iQOO Neo9 Pro"],["MediaTek Dimensity 9300","Vivo X100 Pro;Vivo X100;Oppo Find X7;Xiaomi 14T Pro"],["MediaTek Dimensity 9200+","iQOO Neo8 Pro"],["MediaTek Dimensity 9200","Vivo X90 Pro;Vivo X90;Oppo Find X6"],["MediaTek Dimensity 9000+","iQOO Neo7;Asus ROG Phone 6D"],["MediaTek Dimensity 9000","OnePlus Nord3;Xiaomi 12 Pro Dimensity;Tecno Phantom X2 Pro;Tecno Phantom X2;Redmi K50 Pro;Vivo X80"],["MediaTek Dimensity 8450","Oppo Reno14 Pro"],["MediaTek Dimensity 8400","Poco X7 Pro;Redmi Turbo 4"],["MediaTek Dimensity 8350","Oppo Reno14;Oppo Reno13 Pro;Oppo Reno13;Realme P3 Ultra;OnePlus Nord5;OnePlus Nord CE5;Infinix GT30 Pro;Motorola Edge 60 Pro"],["MediaTek Dimensity 8300","Poco X6 Pro;Redmi K70E;Xiaomi 14T"],["MediaTek Dimensity 8200","iQOO Neo7 SE;Oppo Reno11 Pro;Oppo Reno10 Pro;Xiaomi 13T;Redmi K60E;Infinix GT20 Pro;Infinix Zero40;Tecno Camon30 Pro"],["MediaTek Dimensity 8100","Realme GT Neo3;Redmi K50;Redmi K50i;Redmi Note 11T Pro;Poco X4 GT;OnePlus 10R;Oppo Reno8 Pro"],["MediaTek Dimensity 8050","Infinix GT10 Pro;Tecno Camon20 Premier"],["MediaTek Dimensity 8020","Motorola Edge 40;Infinix Zero30;Tecno Phantom V Flip2"],["MediaTek Dimensity 7400","Realme Narzo 80 Pro;Motorola Moto G86;Motorola Edge 60 Fusion"],["MediaTek Dimensity 7350","Nothing Phone 2a Plus"],["MediaTek Dimensity 7300","Oppo Reno12;Oppo F29 Pro;Realme 14 Pro;Realme 13+;Realme P2 Pro;Vivo V50e;Vivo V40e;Vivo T4x;iQOO Z10x;iQOO Z9s;Motorola Edge 60;Motorola Edge 50;Motorola Edge 50 Neo;Poco X7;Tecno Camon40 Pro;Tecno Pova7;CMF Phone 2 Pro;CMF Phone 1;Infinix Note50x;Oppo Reno12 Pro;Infinix Note50s;Tecno Camon40 Premier"],["MediaTek Dimensity 7200 Pro","Nothing Phone 2a"],["MediaTek Dimensity 7200","Redmi Note 13 Pro+;Vivo V27;iQOO Z9;iQOO Z7 Pro"],["MediaTek Dimensity 7050","Realme Narzo 70;Realme 12+;Realme 11 Pro+;Realme 11 Pro;Realme Narzo 70 Pro;Realme P1;Realme P1 Pro;Oppo Reno11;Oppo Reno11 F;Oppo Reno10;Oppo F25 Pro;Oppo F27 Pro+"],["MediaTek Dimensity 7030","Motorola Edge 40 Neo"],["MediaTek Dimensity 7025","Redmi Note 14 5G;Poco M7 Pro;Motorola Moto G55"],["MediaTek Dimensity 7020","Motorola Moto G54;Vivo Y200"],["MediaTek Dimensity 6300","Samsung Galaxy A16 5G;Samsung Galaxy A06 5G;Samsung Galaxy M16;Samsung Galaxy M06;Samsung Galaxy F16;Samsung Galaxy F06;Realme 13;Realme 14x;Realme Narzo 80x;Oppo A3 Pro;Oppo F27;Oppo K12x;Vivo Y300;Realme Narzo N65;Realme 14T;Realme C73;Vivo Y29s;Samsung Galaxy A07 5G"],["MediaTek Dimensity 6100+","Samsung Galaxy M15;Samsung Galaxy F15;Realme 12;Realme 12x;Realme 11x;Realme Narzo 70x;Redmi Note 13C 5G;Samsung Galaxy A15 5G"],["MediaTek Dimensity 6080","Redmi Note 13 5G;Itel P55+"],["MediaTek Dimensity 6020","Oppo A79;Oppo A59;Honor 90 Lite;Vivo T2x;Realme Narzo 60"],["MediaTek Dimensity 1300","Oppo Reno8;OnePlus Nord2T"],["MediaTek Dimensity 1200","Xiaomi 11T;Realme GT Neo2;OnePlus Nord2;Vivo X70 Pro;Vivo X70;Oppo Reno6 Pro;Oppo Reno7 Pro;Poco F3 GT"],["MediaTek Dimensity 1100","Poco X3 GT"],["MediaTek Dimensity 1080","Redmi Note 12 Pro+;Redmi Note 12 Pro;Samsung Galaxy A34;Realme 10 Pro+"],["MediaTek Dimensity 1000+","Realme X7 Pro;Redmi K30 Ultra"],["MediaTek Dimensity 930","Motorola Moto G73"],["MediaTek Dimensity 920","Realme 9 Pro+;Realme Narzo 50 Pro;Vivo V23"],["MediaTek Dimensity 900","Oppo Reno6;Oppo Reno7;Infinix Zero 5G;Vivo V25"],["MediaTek Dimensity 820","Redmi 10X Pro"],["MediaTek Dimensity 810","Realme 9 5G;Realme 8s;Poco M4 Pro 5G;Vivo Y75"],["MediaTek Dimensity 800U","Vivo V21;Realme X7"],["MediaTek Dimensity 720","Samsung Galaxy A32 5G;Samsung Galaxy A22 5G;Samsung Galaxy F42 5G;Realme V5"],["MediaTek Dimensity 700","Samsung Galaxy A13 5G;Redmi Note 10 5G;Realme 8 5G;Poco M3 Pro;Oppo A56;Vivo Y72"],["MediaTek Helio G200","Infinix Hot 60 Pro+;Tecno Spark 40 Pro+;Infinix Hot60 Pro"],["MediaTek Helio G100","Infinix Note50 Pro;Infinix Note50;Infinix Hot50;Infinix Hot50 Pro;Tecno Camon40;Samsung Galaxy A16;Samsung Galaxy A17;Samsung Galaxy A07;Tecno Spark40 Pro"],["MediaTek Helio G99","Samsung Galaxy A24;Samsung Galaxy A15;Realme 11;Realme 10;Realme Narzo 50;Oppo Reno8 T;Vivo V27e;Vivo V25e;Poco M6 Pro;Poco M5;Infinix Note40 Pro;Infinix Note40;Infinix Note30 Pro;Infinix Note30;Infinix Zero20;Tecno Camon30;Tecno Camon20 Pro;Tecno Pova6;Tecno Pova5;Tecno Pova4;Itel RS4;Motorola Moto G72;Symphony Z60 Plus;Walton Xanon X20"],["MediaTek Helio G96","Redmi Note 11 Pro;Redmi Note 11S;Poco M4 Pro;Realme 8i;Vivo V23e;Tecno Camon19 Pro"],["MediaTek Helio G95","Redmi Note 10S;Realme 8;Realme 7;Poco M5s;Infinix Note10 Pro"],["MediaTek Helio G92","Realme C75;Infinix Hot 50 Pro"],["MediaTek Helio G91","Redmi 13;Tecno Spark30;Itel S24"],["MediaTek Helio G90T","Redmi Note 8 Pro;Realme 6"],["MediaTek Helio G88","Redmi 12;Redmi 10;Redmi 10 Prime;Realme C55;Infinix Hot40;Infinix Hot30;Tecno Camon18;Tecno Pova3;Honor X8a"],["MediaTek Helio G85","Redmi 13C;Redmi 12C;Poco C65;Poco C55;Realme C65;Realme Narzo 50A;Samsung Galaxy A06;Samsung Galaxy A05;Oppo A58;Oppo A38;Oppo A18;Vivo Y28;Vivo Y27;Vivo Y22;Vivo Y17s;Infinix Hot20;Infinix Note10;Infinix Note11;Tecno Spark20;Tecno Camon20;Tecno Pova2;Itel P55;Motorola Moto G24;Motorola Moto G31;Honor X6b;Symphony Innova20;Symphony Z47"],["MediaTek Helio G81","Redmi 14C;Poco C75;Infinix Hot60i;Infinix Hot50i;Infinix Smart9;Tecno Spark40;Realme C75x;Itel Power70;Redmi 15C"],["MediaTek Helio G80","Redmi 9;Redmi 9 Prime;Poco M2;Realme 6i;Samsung Galaxy A32;Samsung Galaxy A22;Samsung Galaxy M32;Samsung Galaxy F22;Samsung Galaxy A14"],["MediaTek Helio G70","Realme C25;Realme Narzo 10A;Infinix Hot11;Infinix Hot10"],["MediaTek Helio G57","Realme Narzo 20"],["MediaTek Helio G52","Realme Narzo 20A"],["MediaTek Helio G40","Motorola Moto E13"],["MediaTek Helio G38","Motorola Moto E32"],["MediaTek Helio G37","Tecno Spark10;Tecno Spark9;Motorola Moto G22;Honor X7a"],["MediaTek Helio G36","Redmi A3;Redmi A2;Redmi A2+;Poco C61;Poco C51;Honor X6a;Honor X5 Plus"],["MediaTek Helio G35","Realme C11;Realme C12;Realme C15;Realme C21;Realme C20;Redmi 9C;Poco C31;Poco C3;Oppo A17;Oppo A16;Nokia G20;Symphony Innova10"],["MediaTek Helio G25","Redmi 9A;Redmi 10A;Nokia G10;Tecno Spark8"],["MediaTek Helio P95","Oppo F19 Pro;Oppo F17 Pro;Oppo A73"],["MediaTek Helio P90","Oppo Reno3"],["MediaTek Helio P70","Realme 3;Oppo F15;Vivo V15"],["MediaTek Helio P65","Samsung Galaxy A31;Vivo Y19;Vivo S1"],["MediaTek Helio P60","Realme 1;Oppo F7"],["MediaTek Helio P35","Samsung Galaxy A12;Samsung Galaxy A04;Samsung Galaxy A04e;Samsung Galaxy A03s;Oppo A54;Oppo A15;Oppo A31;Vivo Y21;Vivo Y16;Vivo Y15s"],["MediaTek Helio P22","Redmi 6;Redmi 6A;Vivo Y12;Vivo Y15;Nokia 2.4;Huawei Y6p;Huawei Y5p;Infinix Smart5"],["MediaTek Helio A22","Redmi A1;Redmi A1+;Infinix Smart7;Infinix Smart6;Tecno Pop7"],["MediaTek Helio A20","Samsung Galaxy A02 Core"],["Unisoc T9300","Nubia Neo 3 GT"],["Unisoc T8300","Nubia Neo 3"],["Unisoc T8200","Nubia Neo 2"],["Unisoc T760","Motorola Moto G35;HMD Crest"],["Unisoc T7250","Infinix Smart10;Itel City100;Tecno Spark Go 2;Redmi A5;Poco C71;Realme C71"],["Unisoc T7225","Vivo Y19e;Vivo Y04"],["Unisoc T620","Itel S25 Ultra;Tecno Spark 30C;Itel S25"],["Unisoc T616","Realme C35;Motorola Moto G14"],["Unisoc T615","Itel P65"],["Unisoc T612","Realme C53;Realme C51;Realme C63;Realme C61;Realme C33;Realme C31;Realme C30;Oppo A57;Realme Note 60;Vivo Y19s"],["Unisoc T610","Realme C21Y;Honor Play 20"],["Unisoc T606","Samsung Galaxy A03;Infinix Hot40i;Infinix Hot30i;Infinix Smart8;Tecno Pop8;Itel S23;Nokia G22;Nokia G21;Motorola Moto G04"],["Unisoc T603","Itel A80;Itel A70;Itel A50"],["Unisoc T310","Nokia C20 Plus"],["Unisoc SC9863A","Samsung Galaxy A03 Core;Nokia C32;Nokia C22;Nokia C21;Nokia C12;Nokia C31;Itel S18;Itel P40;Itel A60;Realme C30s"],["Unisoc SC9832","Itel A49;Nokia C2"],["Exynos 2500","Samsung Galaxy Z Flip7"],["Exynos 2400e","Samsung Galaxy S24 FE"],["Exynos 2400","Samsung Galaxy S24+;Samsung Galaxy S24;Samsung Galaxy S25 FE"],["Exynos 2200","Samsung Galaxy S23 FE;Samsung Galaxy S22 Ultra;Samsung Galaxy S22+;Samsung Galaxy S22"],["Exynos 2100","Samsung Galaxy S21 Ultra;Samsung Galaxy S21+;Samsung Galaxy S21"],["Exynos 1580","Samsung Galaxy A56"],["Exynos 1480","Samsung Galaxy A55;Samsung Galaxy M56;Samsung Galaxy F56"],["Exynos 1380","Samsung Galaxy A54;Samsung Galaxy A35;Samsung Galaxy A26;Samsung Galaxy M35;Samsung Galaxy M54;Samsung Galaxy F54;Samsung Galaxy F36 5G"],["Exynos 1330","Samsung Galaxy A14 5G;Samsung Galaxy M14 5G;Samsung Galaxy F14 5G;Samsung Galaxy A17 5G"],["Exynos 1280","Samsung Galaxy A53;Samsung Galaxy A33;Samsung Galaxy A25;Samsung Galaxy M33;Samsung Galaxy F34;Samsung Galaxy M34"],["Exynos 1080","Vivo X60 Pro;Vivo X60"],["Exynos 990","Samsung Galaxy S20 Ultra;Samsung Galaxy S20+;Samsung Galaxy S20;Samsung Galaxy Note20 Ultra;Samsung Galaxy Note20"],["Exynos 9825","Samsung Galaxy Note10+;Samsung Galaxy Note10;Samsung Galaxy M62;Samsung Galaxy F62"],["Exynos 9820","Samsung Galaxy S10+;Samsung Galaxy S10;Samsung Galaxy S10e"],["Exynos 9810","Samsung Galaxy S9+;Samsung Galaxy S9;Samsung Galaxy Note9"],["Exynos 980","Vivo X30;Samsung Galaxy A51 5G"],["Exynos 9611","Samsung Galaxy A51;Samsung Galaxy M31;Samsung Galaxy M30s;Samsung Galaxy M21;Samsung Galaxy F41"],["Exynos 9610","Samsung Galaxy A50"],["Exynos 8895","Samsung Galaxy S8+;Samsung Galaxy S8;Samsung Galaxy Note8"],["Exynos 8890","Samsung Galaxy S7 Edge;Samsung Galaxy S7"],["Exynos 880","Vivo Y70s"],["Exynos 850","Samsung Galaxy A13;Samsung Galaxy A04s;Samsung Galaxy A21s;Samsung Galaxy M12;Samsung Galaxy F12;Samsung Galaxy F13;Samsung Galaxy M13"],["Exynos 7904","Samsung Galaxy A30;Samsung Galaxy M30;Samsung Galaxy M20"],["Exynos 7885","Samsung Galaxy A8 2018"],["Exynos 7884","Samsung Galaxy A20;Samsung Galaxy A10"],["Exynos 7880","Samsung Galaxy A7 2017"],["Exynos 7870","Samsung Galaxy J7 Prime;Samsung Galaxy J7 Pro;Samsung Galaxy M10"],["Exynos 7580","Samsung Galaxy J7 2015"],["Exynos 7570","Samsung Galaxy J5 Prime;Samsung Galaxy J2 Core"],["Exynos 7420","Samsung Galaxy S6;Samsung Galaxy S6 Edge;Samsung Galaxy Note5"],["Apple A19 Pro","iPhone 17 Pro Max;iPhone 17 Pro;iPhone Air"],["Apple A19","iPhone 17"],["Apple A18 Pro","iPhone 16 Pro Max;iPhone 16 Pro"],["Apple A18","iPhone 16;iPhone 16 Plus;iPhone 16e"],["Apple A17 Pro","iPhone 15 Pro Max;iPhone 15 Pro"],["Apple A16","iPhone 15;iPhone 15 Plus;iPhone 14 Pro Max;iPhone 14 Pro"],["Apple A15","iPhone 14;iPhone 14 Plus;iPhone 13 Pro Max;iPhone 13 Pro;iPhone 13;iPhone 13 mini;iPhone SE 2022"],["Apple A14","iPhone 12 Pro Max;iPhone 12 Pro;iPhone 12;iPhone 12 mini"],["Apple A13","iPhone 11 Pro Max;iPhone 11 Pro;iPhone 11;iPhone SE 2020"],["Apple A12","iPhone XS Max;iPhone XS;iPhone XR"],["Apple A11","iPhone X;iPhone 8 Plus;iPhone 8"],["Apple A10","iPhone 7 Plus;iPhone 7"],["Apple A9","iPhone 6s Plus;iPhone 6s"],["Google Tensor G5","Google Pixel 10 Pro XL;Google Pixel 10 Pro;Google Pixel 10;Google Pixel 10 Pro Fold"],["Google Tensor G4","Google Pixel 9 Pro XL;Google Pixel 9 Pro;Google Pixel 9;Google Pixel 9a;Google Pixel 9 Pro Fold"],["Google Tensor G3","Google Pixel 8 Pro;Google Pixel 8;Google Pixel 8a"],["Google Tensor G2","Google Pixel 7 Pro;Google Pixel 7;Google Pixel 7a;Google Pixel Fold"],["Google Tensor G1","Google Pixel 6 Pro;Google Pixel 6;Google Pixel 6a"],["Kirin 9020","Huawei Mate70 Pro"],["Kirin 9010","Huawei Pura70 Ultra;Huawei Pura70 Pro;Huawei Mate70"],["Kirin 9000S","Huawei Mate60 Pro;Huawei Pura70"],["Kirin 9000","Huawei Mate40 Pro"],["Kirin 990","Huawei P40 Pro;Huawei P40;Huawei Mate30 Pro"],["Kirin 985","Huawei Nova8;Huawei Nova7;Honor 30"],["Kirin 980","Huawei P30 Pro;Huawei P30;Huawei Nova5T;Honor 20 Pro;Honor 20"],["Kirin 970","Huawei P20 Pro;Huawei P20;Honor 10"],["Kirin 960","Huawei P10 Plus;Huawei P10;Honor 9"],["Kirin 820","Honor 30S;Huawei Nova7 SE"],["Kirin 810","Huawei Nova5;Honor 9X Pro;Honor 9X"],["Kirin 8000","Huawei Nova13;Huawei Nova12"],["Kirin 710F","Huawei Y9 Prime;Huawei Y9s"],["Kirin 710A","Huawei Y7a;Honor Play 4T"],["Kirin 710","Huawei Y9 2019;Huawei P30 Lite;Honor 8X"],["Kirin 659","Huawei Y9 2018;Honor 7X"]];
+var BN_WORDS={
+ 'রেডমি':'redmi','শাওমি':'xiaomi','পোকো':'poco','স্যামসাং':'samsung','গ্যালাক্সি':'galaxy',
+ 'আইফোন':'iphone','রিয়েলমি':'realme','রিয়েলমি':'realme','ভিভো':'vivo','অপো':'oppo',
+ 'ইনফিনিক্স':'infinix','টেকনো':'tecno','আইটেল':'itel','সিম্ফনি':'symphony','ওয়ালটন':'walton',
+ 'ওয়ালটন':'walton','নোকিয়া':'nokia','নোকিয়া':'nokia','মটোরোলা':'motorola','মোটো':'moto',
+ 'অনার':'honor','হুয়াওয়ে':'huawei','হুয়াওয়ে':'huawei','পিক্সেল':'pixel','গুগল':'google',
+ 'ওয়ানপ্লাস':'oneplus','ওয়ানপ্লাস':'oneplus','নাথিং':'nothing','আসুস':'asus','সনি':'sony',
+ 'নোট':'note','প্রো':'pro','প্লাস':'plus','ম্যাক্স':'max','আল্ট্রা':'ultra','মিনি':'mini',
+ 'লাইট':'lite','প্রাইম':'prime','হট':'hot','স্পার্ক':'spark','ক্যামন':'camon','পোভা':'pova',
+ 'নারজো':'narzo','রেনো':'reno','এজ':'edge','ম্যাজিক':'magic','ফাইন্ড':'find','নিও':'neo',
+ 'টার্বো':'turbo','স্মার্ট':'smart','জিরো':'zero','পপ':'pop','সিটি':'city','পাওয়ার':'power',
+ 'পাওয়ার':'power','ফোন':'phone','মোবাইল':'phone','আমার':'amar','ফোনের':'phoner',
+ 'প্রসেসর':'processor','সেন্সি':'sensi','সেনসিটিভিটি':'sensitivity','হেডশট':'headshot',
+ 'টিপস':'tips','দাও':'dao','বলো':'bolo','কী':'ki','কি':'ki','জন্য':'jonno','এর':'er',
+ 'হ্যালো':'hello','হাই':'hi','ধন্যবাদ':'thanks','কেমন':'kemon','আছো':'acho',
+ 'স্ন্যাপড্রাগন':'snapdragon','ডাইমেনসিটি':'dimensity','হেলিও':'helio','এক্সিনোস':'exynos',
+ 'কিরিন':'kirin','ইউনিসক':'unisoc','টেনসর':'tensor','মিডিয়াটেক':'mediatek','মিডিয়াটেক':'mediatek',
+ 'ড্র্যাগ':'drag','গান':'gun','র‍্যাম':'ram','র্যাম':'ram','থিম':'theme','রঙ':'color',
+ 'ভাষা':'language','ডার্ক':'dark','লাইট':'lite','পেইড':'paid','প্যানেল':'panel','হ্যাক':'hack',
+ 'আরেকটা':'another','আরেকটি':'another'
+};
+var AI_STOP={amar:1,phoner:1,phone:1,model:1,mobile:1,processor:1,proc:1,sensi:1,sensitivity:1,
+ dao:1,bolo:1,ki:1,jonno:1,er:1,the:1,my:1,please:1,plz:1,tips:1,tip:1,for:1,of:1,me:1,
+ give:1,tell:1,what:1,is:1,kon:1,konta:1,ache:1,chai:1,lagbe:1,bolo2:1};
+var AI_NUMWORDS={eight:'8',nine:'9',ten:'10',eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',
+ fifteen:'15',sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20'};
+var AI_VOCAB=['samsung','galaxy','redmi','xiaomi','poco','realme','vivo','oppo','infinix','tecno',
+ 'itel','symphony','walton','nokia','motorola','honor','huawei','iphone','pixel','oneplus','nothing',
+ 'asus','sony','note','pro','max','ultra','mini','lite','prime','plus','hot','spark','camon','pova',
+ 'narzo','reno','edge','magic','find','neo','turbo','smart','zero','pop','city','power','phone',
+ 'fold','flip','air','se','fe','gt','rog','cmf','hmd','moto','razr','zenfone','xperia','velvet',
+ 'snapdragon','dimensity','helio','exynos','kirin','unisoc','tensor','mediatek','apple','google'];
+function aiSplitGlued(tok){
+  if(tok.length<=4||AI_VOCAB.indexOf(tok)>-1)return [tok];
+  var best=null;
+  AI_VOCAB.forEach(function(w){
+    if(tok.indexOf(w)===0&&tok.length>w.length){
+      var rest=tok.slice(w.length);
+      if(AI_VOCAB.indexOf(rest)>-1||rest.length>=3){
+        if(!best||w.length>best.length)best=w;
+      }
+    }
+  });
+  if(!best)return [tok];
+  return [best].concat(aiSplitGlued(tok.slice(best.length)));
+}
+function aiTokens(s){
+  var str=String(s||'').replace(/[০-৯]/g,function(d){return '0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(d)];});
+  str=str.toLowerCase().replace(/\+/g,' plus ');
+  var raw=str.split(/[^a-z0-9\u0980-\u09ff]+/).filter(Boolean);
+  var out=[];
+  raw.forEach(function(tok){
+    if(BN_WORDS[tok])tok=BN_WORDS[tok];
+    if(AI_NUMWORDS[tok])tok=AI_NUMWORDS[tok];
+    /* split letter/digit boundaries: note13pro -> note 13 pro, a55 -> a 55 */
+    var parts=tok.replace(/([a-z\u0980-\u09ff])(\d)/g,'$1 $2').replace(/(\d)([a-z\u0980-\u09ff])/g,'$1 $2').split(' ');
+    parts.forEach(function(p){
+      if(BN_WORDS[p])p=BN_WORDS[p];
+      aiSplitGlued(p).forEach(function(x){
+        if(x&&!AI_STOP[x])out.push(x);
+      });
+    });
+  });
+  return out;
+}
+function aiEdit(a,b){
+  if(a===b)return 0;
+  /* adjacent transposition counts as 1: por -> pro */
+  if(a.length===b.length){
+    var diff=[];
+    for(var i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);
+    if(diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]])return 1;
+  }
+  var m=a.length,n=b.length,prev=[],cur=[],i,j;
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){
+    cur=[i];
+    for(j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[n];
+}
+function aiTokenScore(q,m){
+  if(q===m)return 1;
+  if(/\d/.test(q)||/\d/.test(m))return 0; /* numbers / model codes: exact only, never guess */
+  if(q.length>=3&&m.indexOf(q)===0)return 0.82;
+  if(m.length>=3&&q.indexOf(m)===0&&q.length-m.length<=2)return 0.8;
+  if(q.length>=3){
+    var d=aiEdit(q,m),maxd=q.length>=8?2:1;
+    if(d<=maxd)return 0.8-d*0.08;
+  }
+  return 0;
+}
+/* Reference phone list (245 phones): [name, processor shown, region variants, brand alias].
+   Every phone shows EXACTLY its processor from this list; region phones show both.
+   These entries replace any older entry for the same phone, so a wrong/old
+   processor can never appear for them. All other phones stay as they were. */
+var CSV_PHONES=[["iPhone SE (2020)","Apple A13",null,"Apple"],["iPhone 12 mini","Apple A14",null,"Apple"],["iPhone 12","Apple A14",null,"Apple"],["iPhone 12 Pro","Apple A14",null,"Apple"],["iPhone 12 Pro Max","Apple A14",null,"Apple"],["iPhone 13 mini","Apple A15",null,"Apple"],["iPhone 13","Apple A15",null,"Apple"],["iPhone 13 Pro","Apple A15",null,"Apple"],["iPhone 13 Pro Max","Apple A15",null,"Apple"],["iPhone SE (2022)","Apple A15",null,"Apple"],["iPhone 14","Apple A15",null,"Apple"],["iPhone 14 Plus","Apple A15",null,"Apple"],["iPhone 14 Pro","Apple A16",null,"Apple"],["iPhone 14 Pro Max","Apple A16",null,"Apple"],["iPhone 15","Apple A16",null,"Apple"],["iPhone 15 Plus","Apple A16",null,"Apple"],["iPhone 15 Pro","Apple A17 Pro",null,"Apple"],["iPhone 15 Pro Max","Apple A17 Pro",null,"Apple"],["iPhone 16","Apple A18",null,"Apple"],["iPhone 16 Plus","Apple A18",null,"Apple"],["iPhone 16 Pro","Apple A18 Pro",null,"Apple"],["iPhone 16 Pro Max","Apple A18 Pro",null,"Apple"],["iPhone 16e","Apple A18",null,"Apple"],["iPhone 17","Apple A19",null,"Apple"],["iPhone Air","Apple A19 Pro",null,"Apple"],["iPhone 17 Pro","Apple A19 Pro",null,"Apple"],["iPhone 17 Pro Max","Apple A19 Pro",null,"Apple"],["iPhone 17e","Apple A19",null,"Apple"],["iPhone 18 Pro","Apple A20 Pro",null,"Apple"],["iPhone 18 Pro Max","Apple A20 Pro",null,"Apple"],["iPhone Duo","Apple A20 Pro",null,"Apple"],["Samsung Galaxy S20","Exynos 990 / Snapdragon 865 (region)",["Exynos 990","Snapdragon 865"],""],["Samsung Galaxy S21","Exynos 2100 / Snapdragon 888 (region)",["Exynos 2100","Snapdragon 888"],""],["Samsung Galaxy S22","Exynos 2200 / Snapdragon 8 Gen 1 (region)",["Exynos 2200","Snapdragon 8 Gen 1"],""],["Samsung Galaxy S23","Snapdragon 8 Gen 2",null,""],["Samsung Galaxy S24","Exynos 2400 / Snapdragon 8 Gen 3 (region)",["Exynos 2400","Snapdragon 8 Gen 3"],""],["Samsung Galaxy S24 Ultra","Snapdragon 8 Gen 3",null,""],["Samsung Galaxy S25","Snapdragon 8 Elite",null,""],["Samsung Galaxy M31","Exynos 9611",null,""],["Samsung Galaxy A52","Snapdragon 720G",null,""],["Samsung Galaxy A52s 5G","Snapdragon 778G",null,""],["Samsung Galaxy A53 5G","Exynos 1280",null,""],["Samsung Galaxy A54 5G","Exynos 1380",null,""],["Samsung Galaxy A55 5G","Exynos 1480",null,""],["Samsung Galaxy S25+","Snapdragon 8 Elite",null,""],["Samsung Galaxy S25 Ultra","Snapdragon 8 Elite",null,""],["Samsung Galaxy S26","Exynos 2600 / Snapdragon 8 Elite Gen 5 (region)",["Exynos 2600","Snapdragon 8 Elite Gen 5"],""],["Samsung Galaxy S26+","Exynos 2600 / Snapdragon 8 Elite Gen 5 (region)",["Exynos 2600","Snapdragon 8 Elite Gen 5"],""],["Samsung Galaxy S26 Ultra","Snapdragon 8 Elite Gen 5",null,""],["Samsung Galaxy A36 5G","Snapdragon 6 Gen 3",null,""],["Samsung Galaxy A56 5G","Exynos 1580",null,""],["Samsung Galaxy A37 5G","Exynos 1480",null,""],["Samsung Galaxy A57 5G","Exynos 1680",null,""],["Samsung Galaxy M01","Snapdragon 439",null,""],["Samsung Galaxy M01s","MediaTek Helio P22",null,""],["Samsung Galaxy M02s","Snapdragon 450",null,""],["Samsung Galaxy M11","Snapdragon 450",null,""],["Samsung Galaxy M12","Exynos 850",null,""],["Samsung Galaxy M21","Exynos 9611",null,""],["Samsung Galaxy M21s","Exynos 9611",null,""],["Samsung Galaxy M31s","Exynos 9611",null,""],["Samsung Galaxy M51","Snapdragon 730G",null,""],["Samsung Galaxy M62","Exynos 9825",null,""],["Samsung Galaxy M32","MediaTek Helio G80",null,""],["Samsung Galaxy M13","Exynos 850",null,""],["Samsung Galaxy M33 5G","Exynos 1280",null,""],["Samsung Galaxy M53 5G","MediaTek Dimensity 900",null,""],["Samsung Galaxy M14 5G","Exynos 1330",null,""],["Samsung Galaxy M34 5G","Exynos 1280",null,""],["Samsung Galaxy M54 5G","Exynos 1380",null,""],["Samsung Galaxy M15 5G","MediaTek Dimensity 6100+",null,""],["Samsung Galaxy M35 5G","Exynos 1380",null,""],["Samsung Galaxy M55 5G","Snapdragon 7 Gen 1",null,""],["Samsung Galaxy M36 5G","Exynos 1380",null,""],["Samsung Galaxy M56 5G","Exynos 1480",null,""],["Samsung Galaxy F41","Exynos 9611",null,""],["Samsung Galaxy F62","Exynos 9825",null,""],["Samsung Galaxy F13","Exynos 850",null,""],["Samsung Galaxy F23 5G","Snapdragon 750G",null,""],["Samsung Galaxy F14 5G","Exynos 1330",null,""],["Samsung Galaxy F34 5G","Exynos 1280",null,""],["Samsung Galaxy F54 5G","Exynos 1380",null,""],["Samsung Galaxy F15 5G","MediaTek Dimensity 6100+",null,""],["Samsung Galaxy F55 5G","Snapdragon 7 Gen 1",null,""],["Samsung Galaxy Note 20","Exynos 990 / Snapdragon 865+ (region)",["Exynos 990","Snapdragon 865+"],""],["Samsung Galaxy Note 20 Ultra","Exynos 990 / Snapdragon 865+ (region)",["Exynos 990","Snapdragon 865+"],""],["Samsung Galaxy Z Fold2","Snapdragon 865+",null,""],["Samsung Galaxy Z Fold3","Snapdragon 888",null,""],["Samsung Galaxy Z Flip3","Snapdragon 888",null,""],["Samsung Galaxy Z Fold4","Snapdragon 8+ Gen 1",null,""],["Samsung Galaxy Z Flip4","Snapdragon 8+ Gen 1",null,""],["Samsung Galaxy Z Fold5","Snapdragon 8 Gen 2",null,""],["Samsung Galaxy Z Flip5","Snapdragon 8 Gen 2",null,""],["Samsung Galaxy Z Fold6","Snapdragon 8 Gen 3",null,""],["Samsung Galaxy Z Flip6","Snapdragon 8 Gen 3",null,""],["Samsung Galaxy Z Fold7","Snapdragon 8 Elite",null,""],["Samsung Galaxy Z Flip7","Exynos 2500",null,""],["OnePlus 8","Snapdragon 865",null,""],["OnePlus 8 Pro","Snapdragon 865",null,""],["OnePlus 8T","Snapdragon 865",null,""],["OnePlus Nord","Snapdragon 765G",null,""],["OnePlus 9","Snapdragon 888",null,""],["OnePlus 9 Pro","Snapdragon 888",null,""],["OnePlus 9R","Snapdragon 870",null,""],["OnePlus Nord 2","MediaTek Dimensity 1200-AI",null,""],["OnePlus 10 Pro","Snapdragon 8 Gen 1",null,""],["OnePlus 10T","Snapdragon 8+ Gen 1",null,""],["OnePlus 11","Snapdragon 8 Gen 2",null,""],["OnePlus 11R","Snapdragon 8+ Gen 1",null,""],["OnePlus Nord 3","MediaTek Dimensity 9000",null,""],["OnePlus 12","Snapdragon 8 Gen 3",null,""],["OnePlus 12R","Snapdragon 8 Gen 2",null,""],["OnePlus Nord 4","Snapdragon 7+ Gen 3",null,""],["OnePlus 13","Snapdragon 8 Elite",null,""],["OnePlus 13R","Snapdragon 8 Gen 3",null,""],["OnePlus 15","Snapdragon 8 Elite Gen 5",null,""],["OnePlus 15R","Snapdragon 8 Gen 5",null,""],["Redmi 9","MediaTek Helio G80",null,"Xiaomi"],["Redmi Note 9","MediaTek Helio G85",null,"Xiaomi"],["Redmi Note 9S","Snapdragon 720G",null,"Xiaomi"],["Redmi Note 10","Snapdragon 678",null,"Xiaomi"],["Redmi Note 10 Pro (Global)","Snapdragon 732G",null,"Xiaomi"],["Redmi 10","MediaTek Helio G88",null,"Xiaomi"],["Redmi Note 11","Snapdragon 680",null,"Xiaomi"],["Redmi Note 11 Pro 4G","MediaTek Helio G96",null,"Xiaomi"],["Redmi 12","MediaTek Helio G88",null,"Xiaomi"],["Redmi Note 12 4G","Snapdragon 685",null,"Xiaomi"],["Redmi 13C","MediaTek Helio G85",null,"Xiaomi"],["Redmi Note 13 4G","Snapdragon 685",null,"Xiaomi"],["Redmi Note 13 5G","MediaTek Dimensity 6080",null,"Xiaomi"],["Redmi Note 13 Pro 5G","Snapdragon 7s Gen 2",null,"Xiaomi"],["Redmi Note 13 Pro+ 5G","MediaTek Dimensity 7200 Ultra",null,"Xiaomi"],["Redmi Note 10 Pro 5G (China)","MediaTek Dimensity 1100",null,"Xiaomi"],["Redmi Note 11 Pro 5G","Snapdragon 695",null,"Xiaomi"],["Redmi Note 12 Pro 5G","MediaTek Dimensity 1080",null,"Xiaomi"],["Redmi Note 12 Pro+ 5G","MediaTek Dimensity 1080",null,"Xiaomi"],["Redmi Note 13 Pro 4G","MediaTek Helio G99 Ultra",null,"Xiaomi"],["Redmi Note 14 4G","MediaTek Helio G99 Ultra",null,"Xiaomi"],["Redmi Note 14 5G","MediaTek Dimensity 7025 Ultra",null,"Xiaomi"],["Redmi Note 14 Pro 4G","MediaTek Helio G100 Ultra",null,"Xiaomi"],["Redmi Note 14 Pro 5G","MediaTek Dimensity 7300 Ultra",null,"Xiaomi"],["Redmi Note 14 Pro+ 5G","Snapdragon 7s Gen 3",null,"Xiaomi"],["Redmi Note 15 4G","MediaTek Helio G100 Ultra",null,"Xiaomi"],["Redmi Note 15 5G","Snapdragon 6 Gen 3",null,"Xiaomi"],["Redmi Note 15 Pro 4G","MediaTek Helio G200 Ultra",null,"Xiaomi"],["Redmi Note 15 Pro 5G","MediaTek Dimensity 7400 Ultra",null,"Xiaomi"],["Redmi Note 15 Pro+ 5G","Snapdragon 7s Gen 4",null,"Xiaomi"],["Redmi Note 17 Pro (China)","Snapdragon 6s Gen 4",null,"Xiaomi"],["Redmi Note 17 Pro Max 5G","Snapdragon 6 Gen 5",null,"Xiaomi"],["Xiaomi 17","Snapdragon 8 Elite Gen 5",null,""],["Poco X3 NFC","Snapdragon 732G",null,""],["Poco F3","Snapdragon 870",null,""],["Poco X3 Pro","Snapdragon 860",null,""],["Poco F4","Snapdragon 870",null,""],["Poco F5","Snapdragon 7+ Gen 2",null,""],["Poco X6 Pro","MediaTek Dimensity 8300 Ultra",null,""],["Poco F6","Snapdragon 8s Gen 3",null,""],["Realme C11 (2020)","MediaTek Helio G35",null,""],["Realme 6","MediaTek Helio G90T",null,""],["Realme 7","MediaTek Helio G95",null,""],["Realme 8","MediaTek Helio G95",null,""],["Realme 8 Pro","Snapdragon 720G",null,""],["Realme C25","MediaTek Helio G70",null,""],["Realme GT 5G","Snapdragon 888",null,""],["Realme GT Neo 2","Snapdragon 870",null,""],["Realme 9 Pro+","MediaTek Dimensity 920",null,""],["Realme GT 2 Pro","Snapdragon 8 Gen 1",null,""],["Realme C55","MediaTek Helio G88",null,""],["Realme 11 Pro+","MediaTek Dimensity 7050",null,""],["Realme GT 6","Snapdragon 8s Gen 3",null,""],["Realme GT 7 Pro","Snapdragon 8 Elite",null,""],["Realme GT 8 Pro","Snapdragon 8 Elite Gen 5",null,""],["Vivo Y20","Snapdragon 460",null,""],["Vivo V20","Snapdragon 720G",null,""],["Vivo V21 5G","MediaTek Dimensity 800U",null,""],["Vivo V23 5G","MediaTek Dimensity 920",null,""],["Vivo V25 Pro","MediaTek Dimensity 1300",null,""],["Vivo V27 Pro","MediaTek Dimensity 8200",null,""],["Vivo V29","Snapdragon 778G",null,""],["Vivo V30","Snapdragon 7 Gen 3",null,""],["Vivo X90 Pro","MediaTek Dimensity 9200",null,""],["Vivo X100","MediaTek Dimensity 9300",null,""],["Vivo X200","MediaTek Dimensity 9400",null,""],["Vivo X200 Pro","MediaTek Dimensity 9400",null,""],["Vivo X300","MediaTek Dimensity 9500",null,""],["Vivo X300 Pro","MediaTek Dimensity 9500",null,""],["Oppo A54 4G","MediaTek Helio P35",null,""],["Oppo Reno4","Snapdragon 720G",null,""],["Oppo Reno5 4G","Snapdragon 720G",null,""],["Oppo Find X3 Pro","Snapdragon 888",null,""],["Oppo Find X5 Pro","Snapdragon 8 Gen 1",null,""],["Oppo Reno8 Pro 5G","MediaTek Dimensity 8100-Max",null,""],["Oppo Find X8","MediaTek Dimensity 9400",null,""],["Oppo Find X9","MediaTek Dimensity 9500",null,""],["Oppo Find X9 Pro","MediaTek Dimensity 9500",null,""],["Tecno Pova 2","MediaTek Helio G85",null,""],["Tecno Camon 16 Premier","MediaTek Helio G90T",null,""],["Tecno Camon 18 Premier","MediaTek Helio G96",null,""],["Tecno Camon 19","MediaTek Helio G85",null,""],["Tecno Camon 20","MediaTek Helio G85",null,""],["Tecno Camon 20 Premier 5G","MediaTek Dimensity 8050",null,""],["Tecno Spark 10 Pro","MediaTek Helio G88",null,""],["Tecno Pova 5","MediaTek Helio G99",null,""],["Tecno Phantom X2","MediaTek Dimensity 9000",null,""],["Infinix Hot 10","MediaTek Helio G70",null,""],["Infinix Note 10 Pro","MediaTek Helio G95",null,""],["Infinix Note 12 G96","MediaTek Helio G96",null,""],["Infinix Note 30","MediaTek Helio G99",null,""],["Infinix Hot 30","MediaTek Helio G88",null,""],["Infinix GT 10 Pro","MediaTek Dimensity 8050",null,""],["Infinix Zero 30 5G","MediaTek Dimensity 8020",null,""],["Google Pixel 4a","Snapdragon 730G",null,""],["Google Pixel 5","Snapdragon 765G",null,""],["Google Pixel 6","Google Tensor G1",null,""],["Google Pixel 7","Google Tensor G2",null,""],["Google Pixel 8","Google Tensor G3",null,""],["Google Pixel 9","Google Tensor G4",null,""],["Google Pixel 10","Google Tensor G5",null,""],["Google Pixel 9a","Google Tensor G4",null,""],["Motorola G60","Snapdragon 732G",null,""],["Motorola Edge 20","Snapdragon 778G",null,""],["Motorola Edge 30","Snapdragon 778G+",null,""],["Motorola Edge 40","MediaTek Dimensity 8020",null,""],["Nothing Phone (1)","Snapdragon 778G+",null,""],["Nothing Phone (2)","Snapdragon 8+ Gen 1",null,""],["Nothing Phone (2a)","MediaTek Dimensity 7200 Pro",null,""],["Nothing Phone (3)","Snapdragon 8s Gen 4",null,""],["Nothing Phone (3a)","Snapdragon 7s Gen 3",null,""],["Honor 50","Snapdragon 778G",null,""],["Honor 90","Snapdragon 7 Gen 1 Accelerated Edition",null,""],["Huawei P40 Pro","Kirin 990 5G",null,""],["Huawei Mate 40 Pro","Kirin 9000",null,""],["iQOO 3","Snapdragon 865",null,""],["iQOO 7","Snapdragon 888",null,""],["iQOO 9","Snapdragon 888+",null,""],["iQOO 9 Pro","Snapdragon 8 Gen 1",null,""],["iQOO 11","Snapdragon 8 Gen 2",null,""],["iQOO 12","Snapdragon 8 Gen 3",null,""],["iQOO 13","Snapdragon 8 Elite",null,""],["iQOO 15","Snapdragon 8 Elite Gen 5",null,""],["iQOO Neo 6","Snapdragon 870",null,""],["iQOO Neo 7 Pro","Snapdragon 8+ Gen 1",null,""],["iQOO Neo 9 Pro","Snapdragon 8 Gen 2",null,""],["iQOO Z7 Pro","MediaTek Dimensity 7200",null,""],["iQOO Z9","MediaTek Dimensity 7200",null,""]];
+var PHONE_DB=[];
+(function(){
+  function keyOf(name){return aiTokens(name).join(' ');}
+  function strippedKey(name){
+    var tk=aiTokens(name);
+    if(tk.length>2&&tk[tk.length-1]==='g'&&(tk[tk.length-2]==='5'||tk[tk.length-2]==='4'))
+      return tk.slice(0,-2).join(' ');
+    return null;
+  }
+  var baseCount={};
+  CSV_PHONES.forEach(function(p){var b=strippedKey(p[0]);if(b)baseCount[b]=(baseCount[b]||0)+1;});
+  var csvKeys={};
+  CSV_PHONES.forEach(function(p){
+    csvKeys[keyOf(p[0])]=1;
+    var b=strippedKey(p[0]);
+    /* older entry without the 5G/4G suffix is the same phone only when
+       no other reference phone shares that base name */
+    if(b&&baseCount[b]===1)csvKeys[b]=1;
+  });
+  CSV_PHONES.forEach(function(p){
+    var tk=aiTokens(p[0]+(p[3]?' '+p[3]:''));
+    PHONE_DB.push({name:p[0],proc:p[1],procs:p[2]||[p[1]],tokens:tk,join:tk.join('')});
+  });
+  PHONE_GROUPS.forEach(function(g){
+    g[1].split(';').forEach(function(name){
+      name=name.trim();if(!name)return;
+      if(csvKeys[keyOf(name)])return; /* reference entry above already covers it */
+      var tk=aiTokens(name);
+      PHONE_DB.push({name:name,proc:g[0],procs:[g[0]],tokens:tk,join:tk.join('')});
+    });
+  });
+})();
+function aiMatchItems(qTokens,items,getTokens){
+  var cands=[],near=[];
+  items.forEach(function(it){
+    var mt=getTokens(it),used={},matched=0,sum=0,digitMatched=0;
+    qTokens.forEach(function(q){
+      var best=0,bestIdx=-1;
+      mt.forEach(function(m,idx){
+        if(used[idx])return;
+        var sc=aiTokenScore(q,m);
+        if(sc>best){best=sc;bestIdx=idx;}
+      });
+      if(best>0){used[bestIdx]=1;matched++;sum+=best;if(/\d/.test(q))digitMatched++;}
+    });
+    var rec={item:it,matched:matched,sum:sum,extra:mt.length-qTokens.length,
+      exactSet:(mt.length===qTokens.length&&sum===qTokens.length),
+      score:600+sum*100-Math.max(0,mt.length-qTokens.length)*18+(mt.length===qTokens.length&&sum===qTokens.length?220:0)};
+    if(matched===qTokens.length&&qTokens.length)cands.push(rec);
+    else if(matched>0)near.push({item:it,matched:matched,sum:sum,digitMatched:digitMatched,
+      score:matched*100+digitMatched*60+sum*20-Math.max(0,mt.length-qTokens.length)*6});
+  });
+  var byScore=function(a,b){return b.score-a.score;};
+  cands.sort(byScore);near.sort(byScore);
+  return {cands:cands,near:near};
+}
+function aiDecide(res,qTokens,isProc){
+  var c=res.cands;
+  if(!c.length)return null;
+  var top=c[0],second=c[1];
+  if(top.exactSet&&(!second||!second.exactSet))return top;
+  if(c.length===1)return top;
+  /* typo query with same token count as top model, rivals have extra words */
+  if(top.item.tokens&&top.item.tokens.length===qTokens.length&&second&&second.extra>top.extra
+     &&top.score-second.score>=14)return top;
+  if(top.sum===qTokens.length&&second&&top.score-second.score>=(isProc?18:70))return top;
+  return null;
+}
+function aiEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* Sensi AI: instant search across every phone in PHONE_DB, as you type.
+   Each result shows phone + processor; Details opens the home page sensi. */
+var aiResList=[];
+function renderAiResults(){
+  var box=$('aiResults');if(!box||typeof PHONE_DB==='undefined')return;
+  var q=$('aiInput').value.trim();
+  $('aiClear').hidden=!q;
+  if(!q){aiResList=[];box.innerHTML='';return;}
+  var qTokens=aiTokens(q);
+  if(!qTokens.length){aiResList=[];box.innerHTML='';return;}
+  var res=aiMatchItems(qTokens,PHONE_DB,function(p){return p.tokens;});
+  var items;
+  if(res.cands.length){
+    items=res.cands.slice(0,40).map(function(r){return r.item;});
+  }else{
+    items=res.near.filter(function(r){
+      return r.matched>=1&&(r.digitMatched>0||r.matched>=2||qTokens.length===1);
+    }).slice(0,20).map(function(r){return r.item;});
+  }
+  aiResList=items;
+  if(!items.length){
+    box.innerHTML='<p class="ai-empty-line">'+t().aiNotFoundShort+'</p>';
+    return;
+  }
+  box.innerHTML='<div class="ai-res-list">'+items.map(function(p,i){
+    var btns=(p.procs&&p.procs.length>1)
+      ? '<span class="ai-res-actions">'+p.procs.map(function(pr,j){
+          return '<button type="button" class="ai-details-btn proc" data-res="'+i+'" data-proc="'+j+'">'+aiEsc(pr)+'</button>';
+        }).join('')+'</span>'
+      : '<button type="button" class="ai-details-btn" data-res="'+i+'">'+t().aiDetails+'</button>';
+    return '<div class="ai-res-card" style="--d:'+Math.min(i,8)*45+'ms">'
+      +'<span class="ai-res-main"><b>'+aiEsc(p.name)+'</b><small>'+aiEsc(p.proc)+'</small></span>'
+      +btns+'</div>';
+  }).join('')+'</div>';
+}
+function toggleAi(open){
+  /* AI opens as a full page, not a popup */
+  $('aiPanel').hidden=!open;
+  $('aiBtn').setAttribute('aria-expanded',String(open));
+  document.body.style.overflow=open?'hidden':'';
+  if(open){renderAiResults();}
+  /* no auto-focus: keyboard opens only when the user taps the search field */
+  if(!open&&document.activeElement===$('aiInput'))$('aiInput').blur();
+}
+/* AI button is wired by the boot script in <head> (inline onclick);
+   it delegates here once this main script has loaded. */
+window.__sensiMainToggleAi=toggleAi;
+function aiGoHome(){
+  toggleAi(false);
+  window.scrollTo({top:0,behavior:'auto'});
+}
+/* AI logo + back button: inline onclick via boot script (see <head>). */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!$('aiPanel').hidden)toggleAi(false);
+});
+/* instant search: results update with every keystroke, across all phones */
+$('aiInput').addEventListener('input',function(){
+  renderAiResults();
+  var sc=$('aiScroll');if(sc)sc.scrollTop=0;
+});
+$('aiClear').addEventListener('click',function(){
+  $('aiInput').value='';renderAiResults();try{$('aiInput').focus({preventScroll:true});}catch(err){}
+});
+function aiShowDetails(p,procKey){
+  if(!p)return;
+  var target=procKey||(p.procs&&p.procs.length===1?p.procs[0]:null);
+  if(!target)return; /* region phone: user picks their variant, never guessed */
+  selectProcessor(target);
+  toggleAi(false);
+  showResult();
+}
+$('aiResults').addEventListener('click',function(e){
+  var b=e.target.closest('[data-res]');if(!b)return;
+  var p=aiResList[Number(b.getAttribute('data-res'))];
+  var pj=b.getAttribute('data-proc');
+  aiShowDetails(p,pj===null?null:p.procs[Number(pj)]);
+});
+$('aiForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  /* results already show as you type; Send opens Details only when
+     there is one clear phone, so the wrong processor is never guessed */
+  var q=$('aiInput').value.trim().toLowerCase();
+  if(!q||!aiResList.length)return;
+  var exact=aiResList.filter(function(p){return p.name.toLowerCase()===q;})[0];
+  if(exact)aiShowDetails(exact);
+  else if(aiResList.length===1)aiShowDetails(aiResList[0]);
+});
+
+/* ---------- init: Bangla default, dark default ---------- */
+animateCount($('statProc'),phones.length,350);
+$('aiCountPhones').textContent=PHONE_DB.length;
+$('aiCountProcs').textContent=phones.length;
+animateCount($('statGuns'),GUNS.length-1,500);
+state.cur=phones.filter(function(p){return p[0]==='Snapdragon 7s Gen 4';})[0]||phones[0];
+state.ram=ramTier().auto;
+applyLang();
+</script>
+</body>
+</html>
